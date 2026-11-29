@@ -73,5 +73,3 @@ htmlcov/
 /doc-ai/
 *.bundle
 
-# Local archive of Markdown removed from the public source tree
-/README/
