@@ -52,10 +52,10 @@ Model YOLOv10 mới có **2 CoordAttn** đã chạy trên AI worker18082, nghi�
 - `infra`: Docker Compose, Dockerfiles và Nginx.
 - `tests`: kiểm thử xuyên module và end-to-end.
 - `docs/contracts`: hợp đồng versioned; chỉ thay đổi sau khi chủ dự án duyệt.
-- `docs-ai`: bộ nhớ, quyết định và tiến độ công việc.
+- `docs-ai`: ghi chú làm việc nội bộ, chỉ lưu trên máy và không phát hành trong repository public.
 - `check2delete`: khu vực cách ly; chỉ chủ dự án được xóa file.
 
-Đọc `AGENTS.md` và `docs-ai/tong-quan.md` trước khi làm việc.
+Đọc `AGENTS.md` trước khi làm việc. `docs-ai/tong-quan.md` chỉ dành cho bản làm việc nội bộ; bản public sử dụng tài liệu trong `docs/handover`.
 
 ## Trạng thái panel Live/Sự kiện mới
 

@@ -67,3 +67,8 @@ htmlcov/
 /portable/.admin-credentials.local.txt
 /docs/handover/images/
 *.part[0-9][0-9][0-9]
+
+# Internal working notes stay local, outside the public repository
+/docs-ai/
+/doc-ai/
+*.bundle
