@@ -2,9 +2,9 @@
 
 Hệ thống giám sát an ninh khu dân cư: React, FastAPI, PostgreSQL, Redis và YOLOv10/ByteTrack. Bản hiện hành quản lý từng event/occurrence độc lập; DB f16, Dashboard API 3, cấu hình sự kiện 3.
 
-- [Hướng dẫn sử dụng](docs/handover/USER_GUIDE.md)
-- [Triển khai trên máy khác](docs/handover/DEPLOYMENT_GUIDE.md)
-- [Thông tin bàn giao và giới hạn](docs/handover/RELEASE_STATUS.md)
+- [Hướng dẫn sử dụng](README/USER_GUIDE.md)
+- [Triển khai trên máy khác](README/DEPLOYMENT_GUIDE.md)
+- [Thông tin bàn giao và giới hạn](README/RELEASE_STATUS.md)
 - [Inventory môi trường](requirement.txt)
 
 Repository chứa source, lockfiles, cấu hình mẫu và công cụ. Mật khẩu thực, backup DB, ảnh/clip giám sát, weights và video không được đưa vào Git. Gói bàn giao cục bộ có model và tám video đã được chủ dự án cung cấp; cần mang các tài nguyên này riêng khi triển khai máy mới. Image Docker offline chưa xuất hoàn chỉnh do giới hạn dung lượng; không dùng các phần archive chưa có manifest thành công.
@@ -55,7 +55,7 @@ Model YOLOv10 mới có **2 CoordAttn** đã chạy trên AI worker18082, nghi�
 - `docs-ai`: ghi chú làm việc nội bộ, chỉ lưu trên máy và không phát hành trong repository public.
 - `check2delete`: khu vực cách ly; chỉ chủ dự án được xóa file.
 
-Đọc `AGENTS.md` trước khi làm việc. `docs-ai/tong-quan.md` chỉ dành cho bản làm việc nội bộ; bản public sử dụng tài liệu trong `docs/handover`.
+Đọc `AGENTS.md` trước khi làm việc. `docs-ai/tong-quan.md` chỉ dành cho bản làm việc nội bộ; bản public sử dụng tài liệu trong `README/`.
 
 ## Trạng thái panel Live/Sự kiện mới
 

@@ -65,7 +65,7 @@ htmlcov/
 # Generated handover artifacts and local-only credentials
 /handover/
 /portable/.admin-credentials.local.txt
-/docs/handover/images/
+/README/images/
 *.part[0-9][0-9][0-9]
 
 # Internal working notes stay local, outside the public repository

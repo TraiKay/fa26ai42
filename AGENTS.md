@@ -25,6 +25,6 @@ xong trước, và "Xong khi" mà tôi tự kiểm tra được trong vài phút
 Mỗi task phải làm xong được trong một phiên. Lưu vào docs-ai/viec/task.md.
 
 ## Bộ nhớ dự án
-- Đọc docs-ai/tong-quan.md trước khi làm nếu file nội bộ này có trên máy; bản clone public dùng README.md và docs/handover/ làm đầu mối.
+- Đọc docs-ai/tong-quan.md trước khi làm nếu file nội bộ này có trên máy; bản clone public dùng README.md và README/ làm đầu mối.
 - Mỗi việc có file tiến độ trong docs-ai/viec/. Cập nhật khi kết thúc phiên.
 - Khi chốt một lựa chọn quan trọng, ghi thêm một dòng vào docs-ai/quyet-dinh.md.

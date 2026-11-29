@@ -371,7 +371,7 @@ Các tài liệu dưới đây dùng truy vết nội bộ khi ghép chương v�
 
 1. [Mã ORM và khóa ngoại](../../backend/src/fa26ai42_backend/models.py); [loader](../../ai-worker/app/detection/model_loader.py); [detector](../../ai-worker/app/detection/detector.py); [ByteTrack adapter](../../ai-worker/app/tracking/tracker.py).
 2. [Cấu hình AI](../../config/ai.yaml), [sự kiện](../../config/events.yaml), [hành vi](../../config/behaviors.yaml).
-3. [Compose](../../compose.yaml), [Compose portable](../../portable/compose.yaml), [hướng dẫn bàn giao](../handover/DEPLOYMENT_GUIDE.md), [image pins](../../portable/image-pins.json).
+3. [Compose](../../compose.yaml), [Compose portable](../../portable/compose.yaml), [hướng dẫn bàn giao](../../README/DEPLOYMENT_GUIDE.md), [image pins](../../portable/image-pins.json).
 4. [Hồ sơ triển khai cảnh báo độc lập và trạng thái dừng review](../../docs-ai/viec/task-individual-alerts-20261129.md); [IA4](../testing/individual-alerts-ia4-20261129.md); [bằng chứng thử model](../testing/coordattn-model-20261128.md).
 5. [Kết quả đo tải và giới hạn phép đo](../testing/behavior-latest-frame-step6a.md); [kế hoạch MLOps/DevOps](../mlops-devops-stage2-20261129.md).
 6. Hình 5.4 và 5.5 được sao chép nguyên ảnh từ lượt Chrome `infra/.runtime/individual-alerts-browser/trial-1795964286411`, lần lượt `live-full.png` và `security_event-detail.png`. Không tạo ảnh giao diện hoặc dữ liệu giả để thay bằng chứng thực tế.

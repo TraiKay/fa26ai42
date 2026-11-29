@@ -202,8 +202,8 @@ def release_entries(release: Path, root: Path, portable: Path) -> tuple[list[Ent
     for path in tree_files(root/'frontend/src'):
         entries.append(Entry(path,PurePosixPath('source/frontend/src')/path.relative_to(root/'frontend/src').as_posix(),
                              'working_tree_rebuild_source'))
-    for path in tree_files(root/'docs/handover'):
-        entries.append(Entry(path,PurePosixPath('docs/handover')/path.relative_to(root/'docs/handover').as_posix(),
+    for path in tree_files(root/'README'):
+        entries.append(Entry(path,PurePosixPath('README')/path.relative_to(root/'README').as_posix(),
                              'handover_documentation'))
     entries.append(Entry(root/'requirement.txt',PurePosixPath('requirement.txt'),'verified_environment_inventory'))
     entries.append(Entry(root/'models/yolov10n.pt',PurePosixPath('portable/models/yolov10n.pt'),'owner_model',manifest['model_sha256']))
@@ -359,9 +359,9 @@ Bản này chứa mã nguồn có chọn lọc, frontend đã build, model và c
             '5. Các video thử được duyệt nằm trong portable/videos. Nếu có preset-layout.json, đây là bản thiết lập tham khảo, chưa có công cụ import tự động được nghiệm thu. Fresh install vẫn có DB trống; thêm camera/ROI theo hướng dẫn hoặc thực hiện quy trình import được duyệt riêng. Không có lịch sử cảnh báo hoặc tài khoản cũ trong gói.')
     (destination/'README.md').write_text(readme,encoding='utf-8')
     (destination/'source/backend/README.md').write_text(
-        '# FA26AI42 backend\n\nFastAPI backend cho bản bàn giao. Hướng dẫn triển khai tương đối với thư mục bộ bàn giao nằm tại `../../docs/handover/DEPLOYMENT_GUIDE.md`. Dependency được ghim trong pyproject.toml và uv.lock. Không dùng cấu hình hoặc tài khoản của máy cũ.\n',encoding='utf-8')
+        '# FA26AI42 backend\n\nFastAPI backend cho bản bàn giao. Hướng dẫn triển khai tương đối với thư mục bộ bàn giao nằm tại `../../README/DEPLOYMENT_GUIDE.md`. Dependency được ghim trong pyproject.toml và uv.lock. Không dùng cấu hình hoặc tài khoản của máy cũ.\n',encoding='utf-8')
     (destination/'source/frontend/README.md').write_text(
-        '# FA26AI42 frontend\n\nMã nguồn React/TypeScript và dependency được ghim trong package-lock.json. Môi trường đã dùng: Node.js 24 và npm 11.6.2. Từ thư mục `source/frontend`, chạy:\n\n```powershell\nnpm ci --ignore-scripts --no-audit --no-fund\nnpm run build\n```\n\n`.env.example` là mẫu công khai. Biến `VITE_*` được nhúng vào trình duyệt, không được chứa mật khẩu hoặc token bí mật. API được tích hợp qua `/api/v1`. Hướng dẫn chạy toàn hệ thống nằm tại `../../docs/handover/DEPLOYMENT_GUIDE.md`. Các image đã pin và frontend đã build là đường chạy chính; chưa xác nhận dựng sạch từ Internet trên máy khác.\n',encoding='utf-8')
+        '# FA26AI42 frontend\n\nMã nguồn React/TypeScript và dependency được ghim trong package-lock.json. Môi trường đã dùng: Node.js 24 và npm 11.6.2. Từ thư mục `source/frontend`, chạy:\n\n```powershell\nnpm ci --ignore-scripts --no-audit --no-fund\nnpm run build\n```\n\n`.env.example` là mẫu công khai. Biến `VITE_*` được nhúng vào trình duyệt, không được chứa mật khẩu hoặc token bí mật. API được tích hợp qua `/api/v1`. Hướng dẫn chạy toàn hệ thống nằm tại `../../README/DEPLOYMENT_GUIDE.md`. Các image đã pin và frontend đã build là đường chạy chính; chưa xác nhận dựng sạch từ Internet trên máy khác.\n',encoding='utf-8')
     (destination/'portable/videos').mkdir(parents=True,exist_ok=True)
     (destination/'portable/videos/README.md').write_text(
         '# Video của máy đích\n\n'+('Có các video thử do chủ dự án duyệt, giữ nguyên đường dẫn tương đối trong manifest. Không chứa ảnh/clip bằng chứng lịch sử.\n' if video_manifest is not None else 'Copy video thử được phép sử dụng vào đây. Bộ bàn giao không chứa video hoặc bằng chứng của máy cũ.\n'),encoding='utf-8')

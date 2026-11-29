@@ -1,6 +1,6 @@
 # FA26AI42 — khởi động trên máy mới
 
-Đọc ../docs/handover/DEPLOYMENT_GUIDE.md và USER_GUIDE.md. Chạy các lệnh từ chính thư mục portable:
+Đọc ../README/DEPLOYMENT_GUIDE.md và USER_GUIDE.md. Chạy các lệnh từ chính thư mục portable:
 
 ```powershell
 & '.\setup.ps1' -WebPort 18082 -Project fa26ai42-handover
