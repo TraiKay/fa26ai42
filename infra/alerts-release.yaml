@@ -1,0 +1,24 @@
+# Owner-approved behavior release. See docs/testing/behavior-release-18082.md.
+services:
+  migrate:
+    image: fa26ai42-behavior-backend:20261129-eb0b7e71ed
+  backend:
+    image: fa26ai42-behavior-backend:20261129-eb0b7e71ed
+  event-consumer:
+    image: fa26ai42-behavior-backend:20261129-eb0b7e71ed
+  config-exporter:
+    image: fa26ai42-behavior-backend:20261129-eb0b7e71ed
+  alert-worker:
+    image: fa26ai42-behavior-backend:20261129-eb0b7e71ed
+  ai-worker:
+    image: fa26ai42-task04-policy:20261126
+    environment:
+      ENABLE_BEHAVIOR_TRACKING: "1"
+      ENABLE_BEHAVIOR_OUTPUT: "1"
+      OPENCV_FFMPEG_THREADS: "1"
+    volumes:
+      - ./infra/.runtime/behavior-release/eb0b7e71ed/worker-app:/workspace/ai-worker/app:ro
+      - ./infra/.runtime/behavior-release/eb0b7e71ed/config:/workspace/config:ro
+  frontend:
+    volumes:
+      - ./frontend/.runtime/behavior-release-eb0b7e71ed:/usr/share/nginx/html:ro

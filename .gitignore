@@ -1,0 +1,69 @@
+# Secrets and local environment
+.env
+.env.*
+!.env.example
+
+# Python
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.venv/
+.uv-cache/
+.npm-cache/
+.runtime/
+
+# JavaScript
+node_modules/
+dist/
+coverage/
+
+# Models and generated media
+models/*.pt
+media/
+outputs/
+
+# Quarantined source and local reports remain on disk, outside releases
+/check2delete/
+/docs-ai/designs/
+.coverage
+.coverage.*
+htmlcov/
+*.tsbuildinfo
+
+# Model artifacts, database exports, private keys and local archives
+*.pt
+*.pth
+*.onnx
+*.engine
+*.safetensors
+*.dump
+*.backup
+*.sqlite
+*.sqlite3
+*.db
+*.sql.gz
+*.pem
+*.key
+*.p12
+*.pfx
+*.zip
+*.7z
+*.tar
+*.tar.gz
+*.mp4
+*.avi
+*.mov
+*.mkv
+
+# Local tooling
+.idea/
+.vscode/
+*.log
+
+# Generated handover artifacts and local-only credentials
+/handover/
+/portable/.admin-credentials.local.txt
+/docs/handover/images/
+*.part[0-9][0-9][0-9]

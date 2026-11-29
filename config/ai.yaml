@@ -1,0 +1,63 @@
+{
+  "schema_version": "1.1.0",
+  "model_chain": [
+    {
+      "name": "yolov10n",
+      "path": "models/yolov10n.pt",
+      "enabled": true,
+      "verified": true
+    },
+    {
+      "name": "yolov11n",
+      "path": null,
+      "enabled": false,
+      "verified": false
+    },
+    {
+      "name": "yolov8n",
+      "path": null,
+      "enabled": false,
+      "verified": false
+    }
+  ],
+  "classes": [
+    {"id": 0, "name": "moto", "group": "two_wheelers"},
+    {"id": 1, "name": "truck", "group": "four_wheelers"},
+    {"id": 2, "name": "bus", "group": "four_wheelers"},
+    {"id": 3, "name": "person", "group": "people"},
+    {"id": 4, "name": "car", "group": "four_wheelers"}
+  ],
+  "detector": {
+    "confidence_threshold": 0.25,
+    "iou_threshold": 0.45,
+    "device": "auto"
+  },
+  "tracker": {
+    "type": "bytetrack",
+    "track_high_threshold": 0.5,
+    "track_low_threshold": 0.1,
+    "new_track_threshold": 0.6,
+    "track_buffer_frames": 30,
+    "match_threshold": 0.8,
+    "class_vote_window": 15,
+    "id_recovery_window_frames": 30,
+    "id_recovery_iou_threshold": 0.3,
+    "id_recovery_distance_pixels": 80
+  },
+  "association": {
+    "person_moto": {
+      "enabled": true,
+      "max_distance_pixels": 80,
+      "minimum_overlap_ratio": 0.3,
+      "confirmation_frames": 5,
+      "release_frames": 10
+    }
+  },
+  "video": {
+    "latest_frame_only": true,
+    "reconnect_enabled": true,
+    "reconnect_initial_delay_seconds": 1,
+    "reconnect_max_delay_seconds": 30,
+    "reconnect_backoff_multiplier": 2
+  }
+}

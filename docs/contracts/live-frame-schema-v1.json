@@ -1,0 +1,103 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://fa26ai42.local/contracts/live-frame-schema-v1.json",
+  "title": "FA26AI42 Live Frame Metadata",
+  "description": "Versioned metadata for the latest annotated camera frame. The image remains a relative media path and is never embedded in Redis.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema_version",
+    "camera_id",
+    "camera_session_id",
+    "frame_sequence",
+    "captured_at",
+    "source",
+    "image_path",
+    "objects"
+  ],
+  "properties": {
+    "schema_version": {"const": "1.0.0"},
+    "camera_id": {"type": "string", "format": "uuid"},
+    "camera_session_id": {"type": "string", "format": "uuid"},
+    "frame_sequence": {"type": "integer", "minimum": 0},
+    "captured_at": {"type": "string", "format": "date-time"},
+    "source": {"$ref": "#/$defs/sourceDimensions"},
+    "image_path": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 512,
+      "pattern": "^(?![A-Za-z]:)(?!/)(?!~)(?!.*(?:^|/)\\.\\.(?:/|$))(?!.*\\\\).+$"
+    },
+    "objects": {
+      "type": "array",
+      "maxItems": 500,
+      "items": {"$ref": "#/$defs/liveObject"}
+    }
+  },
+  "$defs": {
+    "sourceDimensions": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["width", "height"],
+      "properties": {
+        "width": {"type": "integer", "minimum": 1},
+        "height": {"type": "integer", "minimum": 1}
+      }
+    },
+    "point": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["x", "y"],
+      "properties": {
+        "x": {"type": "number", "minimum": 0},
+        "y": {"type": "number", "minimum": 0}
+      }
+    },
+    "bbox": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["x1", "y1", "x2", "y2"],
+      "properties": {
+        "x1": {"type": "number", "minimum": 0},
+        "y1": {"type": "number", "minimum": 0},
+        "x2": {"type": "number", "minimum": 0},
+        "y2": {"type": "number", "minimum": 0}
+      }
+    },
+    "liveObject": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "canonical_track_id",
+        "class_id",
+        "class_name",
+        "group",
+        "semantic_class",
+        "confidence",
+        "bbox",
+        "foot_point"
+      ],
+      "properties": {
+        "canonical_track_id": {"type": "string", "minLength": 1, "maxLength": 128},
+        "class_id": {"type": "integer", "minimum": 0, "maximum": 4},
+        "class_name": {
+          "type": "string",
+          "enum": ["moto", "truck", "bus", "person", "car"]
+        },
+        "group": {
+          "type": "string",
+          "enum": ["people", "two_wheelers", "four_wheelers"]
+        },
+        "semantic_class": {
+          "oneOf": [
+            {"type": "null"},
+            {"const": "person_moto"}
+          ]
+        },
+        "confidence": {"type": "number", "minimum": 0, "maximum": 1},
+        "bbox": {"$ref": "#/$defs/bbox"},
+        "foot_point": {"$ref": "#/$defs/point"}
+      }
+    }
+  }
+}

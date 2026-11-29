@@ -1,0 +1,18 @@
+# Review candidate only. Not applied to fa26ai42-wall-preview by preparation tools.
+# Use with compose.yaml + preview-camera-wall.yaml; verify image IDs from manifest.
+services:
+  migrate:
+    image: fa26ai42-alerts-backend:20261126
+  backend:
+    image: fa26ai42-alerts-backend:20261126
+  event-consumer:
+    image: fa26ai42-alerts-backend:20261126
+  config-exporter:
+    image: fa26ai42-alerts-backend:20261126
+  alert-worker:
+    image: fa26ai42-alerts-backend:20261126
+  ai-worker:
+    image: fa26ai42-task04-policy:20261126
+  frontend:
+    volumes:
+      - ./frontend/.runtime/task06-dist:/usr/share/nginx/html:ro

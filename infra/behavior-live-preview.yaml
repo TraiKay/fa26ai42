@@ -1,0 +1,33 @@
+# Pass a dedicated project and env file for the local MP4 preview.
+x-preview-backend: &preview-backend
+  image: fa26ai42-group-delete-backend:d5-20261126172300-e9d49f25
+  volumes:
+    - ./backend/src:/workspace/backend/src:ro
+    - ./backend/scripts:/workspace/backend/scripts:ro
+    - ./backend/migrations:/workspace/backend/migrations:ro
+    - ./config:/workspace/config:ro
+    - ./docs/contracts:/workspace/docs/contracts:ro
+
+services:
+  migrate: *preview-backend
+  backend: *preview-backend
+  event-consumer: *preview-backend
+  config-exporter: *preview-backend
+  ai-worker:
+    image: fa26ai42-task04-policy:20261126
+    env_file: !reset []
+    cpus: 6
+    mem_limit: 3g
+    environment:
+      ENABLE_BEHAVIOR_TRACKING: "1"
+      ENABLE_BEHAVIOR_OUTPUT: "1"
+      SIMULATE_VIDEO_LOOP: "1"
+      LIVE_FRAME_MAX_PUBLISH_FPS: "15"
+      OPENCV_FFMPEG_THREADS: "1"
+    volumes:
+      - ./ai-worker/app:/workspace/ai-worker/app:ro
+      - ./config:/workspace/config:ro
+      - ./media/simulation-business:/workspace/media/simulation-business:ro
+  frontend:
+    volumes:
+      - "${BEHAVIOR_LIVE_DIST:?Set the test bundle directory}:/usr/share/nginx/html:ro"

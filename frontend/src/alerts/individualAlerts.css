@@ -1,0 +1,12 @@
+.individual-alert-row .alert-row-copy { min-width: 0; gap: 0.3rem; }
+.individual-alert-row .alert-row-meta { white-space: normal; overflow-wrap: anywhere; }
+.individual-alert-row .alert-row-actions { min-height: 1.8rem; align-items: center; flex-wrap: wrap; }
+.individual-alert-row .alert-row-actions > span { margin-right: auto; }
+.individual-alert-row.is-new-alert { background: #fff2c4; }
+.individual-ongoing { padding: 0.8rem; min-height: 3.6rem; border-bottom: 1px solid var(--border, #d5dce8); font-size: 0.78rem; }
+.individual-ongoing button, .individual-ongoing a { margin-left: 0.4rem; }
+.individual-alert-detail .event-actions { display: flex; flex-wrap: wrap; gap: 0.5rem; margin: 1rem 0; }
+.individual-alert-detail .event-facts dd { overflow-wrap: anywhere; }
+.individual-alert-detail .event-technical pre { max-width: 100%; overflow-wrap: anywhere; white-space: pre-wrap; }
+.individual-alert-detail .individual-history { padding-left: 1.2rem; }
+.individual-alert-detail .individual-history li { margin-bottom: 0.5rem; overflow-wrap: anywhere; }

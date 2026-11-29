@@ -1,0 +1,179 @@
+name: fa26ai42
+
+x-backend: &backend
+  image: fa26ai42-backend:0.1.0
+  build:
+    context: .
+    dockerfile: infra/backend.Dockerfile
+  init: true
+  restart: unless-stopped
+  security_opt: [no-new-privileges:true]
+  cap_drop: [ALL]
+  environment: &backend-env
+    APP_ENV: production
+    DATABASE_HOST: postgres
+    DATABASE_PORT: "5432"
+    DATABASE_NAME: fa26ai42
+    DATABASE_USER: fa26ai42
+    DATABASE_PASSWORD: ${DATABASE_PASSWORD:?Set DATABASE_PASSWORD in .env}
+    JWT_SECRET: ${JWT_SECRET:?Set JWT_SECRET in .env}
+    REDIS_HOST: redis
+    REDIS_PORT: "6379"
+    REDIS_DATABASE: "0"
+    MEDIA_ROOT: /workspace/media
+    WORKER_CONFIG_KEY: worker-runtime-v1
+    HEARTBEAT_MAX_AGE_SECONDS: "60"
+  depends_on:
+    postgres: {condition: service_healthy}
+    redis: {condition: service_healthy}
+    migrate: {condition: service_completed_successfully}
+  volumes:
+    - media:/workspace/media
+  tmpfs: [/tmp]
+
+services:
+  postgres:
+    image: postgres:17.11-alpine3.23@sha256:bc2701f9a79f9248bcb18743bc9b2c732d9a1d16737ca44a8f577752fc43b61f
+    restart: unless-stopped
+    environment:
+      POSTGRES_USER: fa26ai42
+      POSTGRES_DB: fa26ai42
+      POSTGRES_PASSWORD: ${DATABASE_PASSWORD:?Set DATABASE_PASSWORD in .env}
+    volumes: [postgres-data:/var/lib/postgresql/data]
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U fa26ai42 -d fa26ai42"]
+      interval: 5s
+      timeout: 3s
+      retries: 20
+  redis:
+    image: redis:8.8.3-alpine3.23@sha256:cc9d0aecc235bda23e80287b5ef7c131cae443045b9a332d45932feb71a1e70e
+    command: ["redis-server", "--appendonly", "yes"]
+    restart: unless-stopped
+    volumes: [redis-data:/data]
+    healthcheck:
+      test: ["CMD", "redis-cli", "ping"]
+      interval: 5s
+      timeout: 3s
+      retries: 20
+  migrate:
+    <<: *backend
+    restart: "no"
+    depends_on:
+      postgres: {condition: service_healthy}
+      redis: {condition: service_healthy}
+    environment:
+      <<: *backend-env
+      BOOTSTRAP_ADMIN_USERNAME: ${BOOTSTRAP_ADMIN_USERNAME:-admin}
+      BOOTSTRAP_ADMIN_PASSWORD: ${BOOTSTRAP_ADMIN_PASSWORD:?Set BOOTSTRAP_ADMIN_PASSWORD in .env}
+    command: ["sh", "-c", "alembic -c alembic.ini upgrade head && python scripts/bootstrap_admin.py"]
+  backend:
+    <<: *backend
+    volumes: [media:/workspace/media:ro]
+    healthcheck:
+      test: ["CMD", "python", "/workspace/check_health.py", "api"]
+      interval: 10s
+      timeout: 8s
+      retries: 15
+      start_period: 20s
+  event-consumer:
+    <<: *backend
+    environment:
+      <<: *backend-env
+      HEARTBEAT_PATH: /tmp/consumer-heartbeat
+    command: ["python", "scripts/run_event_consumer.py"]
+    healthcheck: &worker-health
+      test: ["CMD", "python", "/workspace/check_health.py", "heartbeat"]
+      interval: 10s
+      timeout: 3s
+      retries: 5
+      start_period: 40s
+  config-exporter:
+    <<: *backend
+    environment:
+      <<: *backend-env
+      HEARTBEAT_PATH: /tmp/exporter-heartbeat
+      WORKER_CONFIG_POLL_SECONDS: "5"
+      WORKER_CONFIG_TTL_SECONDS: "20"
+    command: ["python", "scripts/export_worker_config.py"]
+    healthcheck: *worker-health
+  alert-worker:
+    <<: *backend
+    environment:
+      <<: *backend-env
+      HEARTBEAT_PATH: /tmp/alerts-heartbeat
+      TELEGRAM_BOT_TOKEN: ${TELEGRAM_BOT_TOKEN:-}
+      TELEGRAM_CHAT_ID: ${TELEGRAM_CHAT_ID:-}
+      GMAIL_SMTP_USER: ${GMAIL_SMTP_USER:-}
+      GMAIL_SMTP_APP_PASSWORD: ${GMAIL_SMTP_APP_PASSWORD:-}
+      GMAIL_SMTP_RECIPIENT: ${GMAIL_SMTP_RECIPIENT:-}
+    command: ["python", "scripts/run_alert_worker.py"]
+    volumes: [media:/workspace/media:ro]
+    healthcheck: *worker-health
+  ai-worker:
+    image: fa26ai42-ai-worker:0.1.0
+    build:
+      context: .
+      dockerfile: infra/ai-worker.Dockerfile
+    init: true
+    restart: unless-stopped
+    security_opt: [no-new-privileges:true]
+    cap_drop: [ALL]
+    env_file:
+      - path: ./infra/.env.ai-worker
+        required: false
+    environment:
+      REDIS_HOST: redis
+      REDIS_PORT: "6379"
+      REDIS_DATABASE: "0"
+      REDIS_EVENT_STREAM: security-events-v1
+      REDIS_LIVE_FRAME_PREFIX: live-frame-v1
+      MEDIA_ROOT: /workspace/media
+      VIDEO_ROOT: /workspace/media
+      HEARTBEAT_PATH: /tmp/ai-heartbeat
+      HEARTBEAT_MAX_AGE_SECONDS: "90"
+      WORKER_CONFIG_KEY: worker-runtime-v1
+      RTSP_EVIDENCE_FPS: "25"
+      ENABLE_BEHAVIOR_TRACKING: ${ENABLE_BEHAVIOR_TRACKING:-0}
+      ENABLE_BEHAVIOR_OUTPUT: ${ENABLE_BEHAVIOR_OUTPUT:-0}
+    volumes:
+      - media:/workspace/media
+      - ./media/samples:/workspace/media/samples:ro
+      - ./models:/workspace/models:ro
+    depends_on:
+      config-exporter: {condition: service_healthy}
+    deploy:
+      resources:
+        reservations:
+          devices:
+            - driver: nvidia
+              count: 1
+              capabilities: [gpu]
+    healthcheck:
+      <<: *worker-health
+      start_period: 120s
+    tmpfs: [/tmp]
+  frontend:
+    image: fa26ai42-frontend:0.1.0
+    build:
+      context: .
+      dockerfile: infra/frontend.Dockerfile
+      args:
+        VITE_ENABLE_BEHAVIORS: ${VITE_ENABLE_BEHAVIORS:-0}
+    ports: ["127.0.0.1:${WEB_PORT:-8080}:8080"]
+    restart: unless-stopped
+    security_opt: [no-new-privileges:true]
+    cap_drop: [ALL]
+    read_only: true
+    tmpfs: [/tmp]
+    depends_on:
+      backend: {condition: service_healthy}
+    healthcheck:
+      test: ["CMD", "wget", "-q", "-O", "/dev/null", "http://127.0.0.1:8080/health"]
+      interval: 10s
+      timeout: 3s
+      retries: 10
+
+volumes:
+  postgres-data:
+  redis-data:
+  media:

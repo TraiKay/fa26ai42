@@ -1,0 +1,15 @@
+# Overlay camera-wall gốc. Bản 18082 từ 26/11/2026 phải thêm alerts-release.yaml.
+# Bundle release là frontend/.runtime/task06-dist; không build đè bundle đang mount.
+services:
+  frontend:
+    volumes:
+      - ./frontend/dist:/usr/share/nginx/html:ro
+  ai-worker:
+    environment:
+      SIMULATE_VIDEO_LOOP: "1"
+      LIVE_FRAME_MAX_PUBLISH_FPS: "15"
+    volumes:
+      - ./ai-worker/app:/workspace/ai-worker/app:ro
+      - ./infra/.runtime/wall-clips:/workspace/media/demo:ro
+      - ./media/simulation-business:/workspace/media/simulation-business:ro
+

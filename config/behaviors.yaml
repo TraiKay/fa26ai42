@@ -1,0 +1,36 @@
+{
+  "schema_version": "1.4.0",
+  "tracking": {
+    "recovery_seconds": 1.5,
+    "recovery_distance_ratio": 0.04
+  },
+  "presence": {
+    "enabled": true,
+    "classes": ["person"],
+    "threshold_seconds": 60
+  },
+  "roi_loitering": {"enabled": true},
+  "near_moto": {
+    "enabled": false,
+    "schedules": [],
+    "distance_ratio": 0.04,
+    "confirm_seconds": 2,
+    "parked_seconds": 3,
+    "max_motion_ratio": 0.015
+  },
+  "gathering": {
+    "enabled": false,
+    "threshold_seconds": 30,
+    "max_group_span_ratio": 0.12,
+    "max_motion_ratio": 0.015,
+    "motion_window_seconds": 3
+  },
+  "timing": {
+    "max_observation_gap_seconds": 1,
+    "missing_grace_seconds": 2
+  },
+  "levels_by_kind": {"long_presence": "HIGH", "person_near_moto": "HIGH", "gathering": "HIGH"},
+  "channels_by_kind": {"long_presence": [], "person_near_moto": [], "gathering": []},
+  "history_update_seconds": 5,
+  "evidence": {"max_clip_seconds": 15, "pre_trigger_seconds": 5, "post_trigger_seconds": 10}
+}

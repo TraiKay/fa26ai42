@@ -1,0 +1,29 @@
+{
+  "images": [
+    {
+      "role": "backend",
+      "tag": "fa26ai42-individual-alerts-backend:20261129-ef46e7e457",
+      "id": "sha256:07403045bfe8f7799302b2f4ffbfae0b9442dcd59f372e7eda70e1caa2a01c5b"
+    },
+    {
+      "role": "ai",
+      "tag": "fa26ai42-task04-policy:20261126",
+      "id": "sha256:bc93d6f09d8de7c5e2596e5ddff7f89c2b97a3da7e3cabef3b62fbf61154e65f"
+    },
+    {
+      "role": "frontend",
+      "tag": "fa26ai42-frontend:0.1.0",
+      "id": "sha256:c0176f36db93cdf245b4c1275d98530c56e56e132e12637e8391eadb9bb952af"
+    },
+    {
+      "role": "postgres",
+      "tag": "postgres:17.11-alpine3.23",
+      "id": "sha256:bc2701f9a79f9248bcb18743bc9b2c732d9a1d16737ca44a8f577752fc43b61f"
+    },
+    {
+      "role": "redis",
+      "tag": "redis:8.8.3-alpine3.23",
+      "id": "sha256:cc9d0aecc235bda23e80287b5ef7c131cae443045b9a332d45932feb71a1e70e"
+    }
+  ]
+}

@@ -1,0 +1,109 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://fa26ai42.local/contracts/event-attributes-schema-v1.1.json",
+  "title": "FA26AI42 optional Event v1 attributes profile 1.1.0",
+  "type": "object",
+  "additionalProperties": true,
+  "properties": {
+    "evidence": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "version",
+        "full_snapshot_path",
+        "bbox_at_capture",
+        "source_width",
+        "source_height",
+        "captured_at"
+      ],
+      "properties": {
+        "version": {
+          "const": "1.0.0"
+        },
+        "full_snapshot_path": {
+          "type": "string",
+          "minLength": 1,
+          "pattern": "^(?!/)(?!.*(?:^|/)\\.\\.(?:/|$))(?!.*[:\\\\~]).+\\.(?:jpg|jpeg)$"
+        },
+        "bbox_at_capture": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "x1",
+            "y1",
+            "x2",
+            "y2"
+          ],
+          "properties": {
+            "x1": {
+              "type": "number",
+              "minimum": 0
+            },
+            "y1": {
+              "type": "number",
+              "minimum": 0
+            },
+            "x2": {
+              "type": "number",
+              "minimum": 0
+            },
+            "y2": {
+              "type": "number",
+              "minimum": 0
+            }
+          }
+        },
+        "source_width": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "source_height": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "captured_at": {
+          "type": "string",
+          "format": "date-time"
+        }
+      }
+    },
+    "risk_policy": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "version",
+        "mode",
+        "event_type",
+        "level",
+        "configuration_checksum"
+      ],
+      "properties": {
+        "version": {
+          "const": "1.0.0"
+        },
+        "mode": {
+          "const": "manual_per_type"
+        },
+        "event_type": {
+          "enum": [
+            "intrusion",
+            "restricted",
+            "loitering"
+          ]
+        },
+        "level": {
+          "enum": [
+            "LOW",
+            "MEDIUM",
+            "HIGH",
+            "CRITICAL"
+          ]
+        },
+        "configuration_checksum": {
+          "type": "string",
+          "pattern": "^[a-f0-9]{64}$"
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,931 @@
+{
+  "cameras": [
+    {
+      "id": 7,
+      "public_id": "d7c668ac-da24-4d21-815e-026e28f4e6f9",
+      "name": "CAM 01 · Xâm nhập 01",
+      "source_type": "file",
+      "source_uri": "videos/bussiness-test/xam-nhap/1795930142350_181015681728680741_8205407839574998137.mp4",
+      "secret_ref": null,
+      "enabled": true,
+      "health_status": "unknown",
+      "last_seen_at": null,
+      "deleted_at": null,
+      "created_at": "2026-11-29T11:05:51.364092+00:00",
+      "updated_at": "2026-11-29T11:05:51.511398+00:00"
+    },
+    {
+      "id": 8,
+      "public_id": "218d908c-1fb7-4e7c-9562-36248e0c730b",
+      "name": "CAM 02 · Xâm nhập 02",
+      "source_type": "file",
+      "source_uri": "videos/bussiness-test/xam-nhap/1795930240159_181015681728680741_8205407839574998137.mp4",
+      "secret_ref": null,
+      "enabled": false,
+      "health_status": "unknown",
+      "last_seen_at": null,
+      "deleted_at": null,
+      "created_at": "2026-11-29T11:05:51.400082+00:00",
+      "updated_at": "2026-11-29T12:03:00.107082+00:00"
+    },
+    {
+      "id": 9,
+      "public_id": "5d986a79-e5d7-4c0e-9e8b-56fe26ba673c",
+      "name": "CAM 03 · Xâm nhập 03",
+      "source_type": "file",
+      "source_uri": "videos/bussiness-test/xam-nhap/1795930475412_181015681728680741_8205407839574998137.mp4",
+      "secret_ref": null,
+      "enabled": false,
+      "health_status": "unknown",
+      "last_seen_at": null,
+      "deleted_at": null,
+      "created_at": "2026-11-29T11:05:51.413954+00:00",
+      "updated_at": "2026-11-29T12:03:00.293261+00:00"
+    },
+    {
+      "id": 10,
+      "public_id": "55c9efa3-4752-458a-920e-220143b2f9cc",
+      "name": "CAM 04 · Lảng vảng 01",
+      "source_type": "file",
+      "source_uri": "videos/bussiness-test/lang-vang/1795954871252_181015681728680741_8205407839574998137.mp4",
+      "secret_ref": null,
+      "enabled": true,
+      "health_status": "unknown",
+      "last_seen_at": null,
+      "deleted_at": null,
+      "created_at": "2026-11-29T11:05:51.428624+00:00",
+      "updated_at": "2026-11-29T12:30:59.000265+00:00"
+    },
+    {
+      "id": 11,
+      "public_id": "06945665-5b06-452e-b04a-0126627a5a91",
+      "name": "CAM 05 · Gần xe máy 01",
+      "source_type": "file",
+      "source_uri": "videos/bussiness-test/gan-xe-may/1795930702249_181015681728680741_8205407839574998137 (1).mp4",
+      "secret_ref": null,
+      "enabled": true,
+      "health_status": "unknown",
+      "last_seen_at": null,
+      "deleted_at": null,
+      "created_at": "2026-11-29T11:05:51.442987+00:00",
+      "updated_at": "2026-11-29T11:05:51.609165+00:00"
+    },
+    {
+      "id": 12,
+      "public_id": "9c510f56-8c30-4164-b587-979f32bda5b2",
+      "name": "CAM 06 · Gần xe máy 02",
+      "source_type": "file",
+      "source_uri": "videos/bussiness-test/gan-xe-may/1795930965858_181015681728680741_8205407839574998137.mp4",
+      "secret_ref": null,
+      "enabled": true,
+      "health_status": "unknown",
+      "last_seen_at": null,
+      "deleted_at": null,
+      "created_at": "2026-11-29T11:05:51.456269+00:00",
+      "updated_at": "2026-11-29T11:05:51.649237+00:00"
+    },
+    {
+      "id": 13,
+      "public_id": "702cd576-bb6c-4d3e-a228-97603c02a249",
+      "name": "CAM 07 · Tụ tập 01",
+      "source_type": "file",
+      "source_uri": "videos/bussiness-test/tu-tap/1795930530579_181015681728680741_8205407839574998137.mp4",
+      "secret_ref": null,
+      "enabled": true,
+      "health_status": "unknown",
+      "last_seen_at": null,
+      "deleted_at": null,
+      "created_at": "2026-11-29T11:05:51.471288+00:00",
+      "updated_at": "2026-11-29T11:05:51.667215+00:00"
+    },
+    {
+      "id": 14,
+      "public_id": "57f04b20-a282-459b-ae2a-3aae23cf37a3",
+      "name": "CAM 08 · Tụ tập 02",
+      "source_type": "file",
+      "source_uri": "videos/bussiness-test/tu-tap/1795931488301_181015681728680741_8205407839574998137.mp4",
+      "secret_ref": null,
+      "enabled": true,
+      "health_status": "unknown",
+      "last_seen_at": null,
+      "deleted_at": null,
+      "created_at": "2026-11-29T11:05:51.486214+00:00",
+      "updated_at": "2026-11-29T11:05:51.705427+00:00"
+    }
+  ],
+  "rois": [
+    {
+      "id": 4,
+      "public_id": "4769d825-75f3-4f5c-9738-5e099192bce0",
+      "camera_id": 7,
+      "name": "ROI",
+      "rule_type": "intrusion",
+      "polygon": [
+        [
+          0.2666,
+          0.2276
+        ],
+        [
+          0.6787,
+          0.2179
+        ],
+        [
+          0.6938,
+          0.4694
+        ],
+        [
+          0.2693,
+          0.5085
+        ]
+      ],
+      "coordinate_space": {
+        "mode": "normalized",
+        "width": 640.0,
+        "height": 360.0
+      },
+      "groups_watched": [
+        "people"
+      ],
+      "groups_forbidden": [],
+      "rule_parameters": {},
+      "enabled": true,
+      "revision": 1,
+      "deleted_at": null,
+      "created_at": "2026-11-29T11:10:23.648407+00:00",
+      "updated_at": "2026-11-29T11:10:23.648407+00:00"
+    },
+    {
+      "id": 5,
+      "public_id": "38294c25-ccc6-4634-af2e-a11291aebd70",
+      "camera_id": 8,
+      "name": "ROI",
+      "rule_type": "intrusion",
+      "polygon": [
+        [
+          0.2748,
+          0.2862
+        ],
+        [
+          0.6594,
+          0.3033
+        ],
+        [
+          0.6526,
+          0.5304
+        ],
+        [
+          0.2899,
+          0.5427
+        ]
+      ],
+      "coordinate_space": {
+        "mode": "normalized",
+        "width": 640.0,
+        "height": 360.0
+      },
+      "groups_watched": [
+        "people"
+      ],
+      "groups_forbidden": [],
+      "rule_parameters": {},
+      "enabled": true,
+      "revision": 1,
+      "deleted_at": null,
+      "created_at": "2026-11-29T11:11:35.310847+00:00",
+      "updated_at": "2026-11-29T11:11:35.310847+00:00"
+    },
+    {
+      "id": 6,
+      "public_id": "7010cc24-31a0-4711-bea2-8fbcc717c67b",
+      "camera_id": 9,
+      "name": "ROI",
+      "rule_type": "intrusion",
+      "polygon": [
+        [
+          0.2693,
+          0.2936
+        ],
+        [
+          0.6347,
+          0.2838
+        ],
+        [
+          0.6443,
+          0.5158
+        ],
+        [
+          0.2899,
+          0.5475
+        ]
+      ],
+      "coordinate_space": {
+        "mode": "normalized",
+        "width": 640.0,
+        "height": 360.0
+      },
+      "groups_watched": [
+        "people"
+      ],
+      "groups_forbidden": [],
+      "rule_parameters": {},
+      "enabled": true,
+      "revision": 1,
+      "deleted_at": null,
+      "created_at": "2026-11-29T11:12:18.928301+00:00",
+      "updated_at": "2026-11-29T11:12:18.928301+00:00"
+    },
+    {
+      "id": 7,
+      "public_id": "a092df42-dc0f-49d8-b6de-c7803cbc9655",
+      "camera_id": 11,
+      "name": "Vùng thử gần xe máy · Toàn khung",
+      "rule_type": "loitering",
+      "polygon": [
+        [
+          0.0,
+          0.0
+        ],
+        [
+          1.0,
+          0.0
+        ],
+        [
+          1.0,
+          1.0
+        ],
+        [
+          0.0,
+          1.0
+        ]
+      ],
+      "coordinate_space": {
+        "mode": "normalized",
+        "width": 1.0,
+        "height": 1.0
+      },
+      "groups_watched": [
+        "people"
+      ],
+      "groups_forbidden": [],
+      "rule_parameters": {
+        "dwell_seconds": 60
+      },
+      "enabled": true,
+      "revision": 1,
+      "deleted_at": null,
+      "created_at": "2026-11-29T11:20:51.995524+00:00",
+      "updated_at": "2026-11-29T11:20:51.995524+00:00"
+    },
+    {
+      "id": 8,
+      "public_id": "9e13234a-481a-448b-9abe-7bba8edb11b1",
+      "camera_id": 12,
+      "name": "Vùng thử gần xe máy · Toàn khung",
+      "rule_type": "loitering",
+      "polygon": [
+        [
+          0.0,
+          0.0
+        ],
+        [
+          1.0,
+          0.0
+        ],
+        [
+          1.0,
+          1.0
+        ],
+        [
+          0.0,
+          1.0
+        ]
+      ],
+      "coordinate_space": {
+        "mode": "normalized",
+        "width": 1.0,
+        "height": 1.0
+      },
+      "groups_watched": [
+        "people"
+      ],
+      "groups_forbidden": [],
+      "rule_parameters": {
+        "dwell_seconds": 60
+      },
+      "enabled": true,
+      "revision": 1,
+      "deleted_at": null,
+      "created_at": "2026-11-29T11:20:52.153054+00:00",
+      "updated_at": "2026-11-29T11:20:52.153054+00:00"
+    }
+  ],
+  "alert_channels": [],
+  "config_revisions": [
+    {
+      "id": 1,
+      "scope": "global",
+      "scope_public_id": null,
+      "revision": 1,
+      "config_version": "2.1.0",
+      "config": {
+        "behaviors": {
+          "presence": {
+            "enabled": false
+          }
+        }
+      },
+      "checksum": "9c0657c3eb683a01ace0e505a37dff286855eefdffbb6cab3bb379bc22a1c67f",
+      "is_active": false,
+      "created_by_user_id": 1,
+      "created_at": "2026-11-29T01:27:44.671907+00:00"
+    },
+    {
+      "id": 8,
+      "scope": "camera",
+      "scope_public_id": "55c9efa3-4752-458a-920e-220143b2f9cc",
+      "revision": 1,
+      "config_version": "2.1.0",
+      "config": {
+        "behaviors": {
+          "presence": {
+            "enabled": true
+          }
+        }
+      },
+      "checksum": "b32ffa04be5a75cf80e75d28cf959e20504f8d63ac878d95d16c3d8693487842",
+      "is_active": false,
+      "created_by_user_id": 1,
+      "created_at": "2026-11-29T11:20:51.14674+00:00"
+    },
+    {
+      "id": 9,
+      "scope": "camera",
+      "scope_public_id": "702cd576-bb6c-4d3e-a228-97603c02a249",
+      "revision": 1,
+      "config_version": "2.1.0",
+      "config": {
+        "behaviors": {
+          "gathering": {
+            "enabled": true
+          }
+        }
+      },
+      "checksum": "38f50730660fc402d213da243885fc93f66075c96c34988e228bb16f0b3fac01",
+      "is_active": false,
+      "created_by_user_id": 1,
+      "created_at": "2026-11-29T11:20:51.391522+00:00"
+    },
+    {
+      "id": 10,
+      "scope": "camera",
+      "scope_public_id": "57f04b20-a282-459b-ae2a-3aae23cf37a3",
+      "revision": 1,
+      "config_version": "2.1.0",
+      "config": {
+        "behaviors": {
+          "gathering": {
+            "enabled": true
+          }
+        }
+      },
+      "checksum": "38f50730660fc402d213da243885fc93f66075c96c34988e228bb16f0b3fac01",
+      "is_active": false,
+      "created_by_user_id": 1,
+      "created_at": "2026-11-29T11:20:51.704275+00:00"
+    },
+    {
+      "id": 11,
+      "scope": "roi",
+      "scope_public_id": "a092df42-dc0f-49d8-b6de-c7803cbc9655",
+      "revision": 1,
+      "config_version": "2.1.0",
+      "config": {
+        "behaviors": {
+          "near_moto": {
+            "enabled": true,
+            "schedules": [
+              {
+                "end": "12:00",
+                "days": [
+                  1,
+                  2,
+                  3,
+                  4,
+                  5,
+                  6,
+                  7
+                ],
+                "start": "00:00"
+              },
+              {
+                "end": "00:00",
+                "days": [
+                  1,
+                  2,
+                  3,
+                  4,
+                  5,
+                  6,
+                  7
+                ],
+                "start": "12:00"
+              }
+            ]
+          }
+        }
+      },
+      "checksum": "5906ad8a55f113a51512ff9dedc25bbaacb40f9a94c77da62419ddf14f3024fb",
+      "is_active": false,
+      "created_by_user_id": 1,
+      "created_at": "2026-11-29T11:20:52.046553+00:00"
+    },
+    {
+      "id": 12,
+      "scope": "roi",
+      "scope_public_id": "9e13234a-481a-448b-9abe-7bba8edb11b1",
+      "revision": 1,
+      "config_version": "2.1.0",
+      "config": {
+        "behaviors": {
+          "near_moto": {
+            "enabled": true,
+            "schedules": [
+              {
+                "end": "12:00",
+                "days": [
+                  1,
+                  2,
+                  3,
+                  4,
+                  5,
+                  6,
+                  7
+                ],
+                "start": "00:00"
+              },
+              {
+                "end": "00:00",
+                "days": [
+                  1,
+                  2,
+                  3,
+                  4,
+                  5,
+                  6,
+                  7
+                ],
+                "start": "12:00"
+              }
+            ]
+          }
+        }
+      },
+      "checksum": "5906ad8a55f113a51512ff9dedc25bbaacb40f9a94c77da62419ddf14f3024fb",
+      "is_active": false,
+      "created_by_user_id": 1,
+      "created_at": "2026-11-29T11:20:52.204467+00:00"
+    },
+    {
+      "id": 13,
+      "scope": "roi",
+      "scope_public_id": "4769d825-75f3-4f5c-9738-5e099192bce0",
+      "revision": 1,
+      "config_version": "2.0.0",
+      "config": {
+        "timing": {
+          "debounce_seconds": 0.5
+        }
+      },
+      "checksum": "6ec71c331b2feb9d2cfc26e30ffd006363689c9b3926e2a47bbe939f9796cc48",
+      "is_active": false,
+      "created_by_user_id": 1,
+      "created_at": "2026-11-29T11:31:17.334371+00:00"
+    },
+    {
+      "id": 14,
+      "scope": "roi",
+      "scope_public_id": "a092df42-dc0f-49d8-b6de-c7803cbc9655",
+      "revision": 2,
+      "config_version": "2.1.0",
+      "config": {
+        "behaviors": {
+          "near_moto": {
+            "enabled": true,
+            "schedules": [
+              {
+                "end": "12:00",
+                "days": [
+                  1,
+                  2,
+                  3,
+                  4,
+                  5,
+                  6,
+                  7
+                ],
+                "start": "00:00"
+              },
+              {
+                "end": "00:00",
+                "days": [
+                  1,
+                  2,
+                  3,
+                  4,
+                  5,
+                  6,
+                  7
+                ],
+                "start": "12:00"
+              }
+            ],
+            "distance_ratio": 0.1
+          }
+        }
+      },
+      "checksum": "818f785f2a9088c11a236e05642f6944cf28543ea27d64cdd5ba90c6550679b0",
+      "is_active": false,
+      "created_by_user_id": 1,
+      "created_at": "2026-11-29T11:32:56.777198+00:00"
+    },
+    {
+      "id": 15,
+      "scope": "camera",
+      "scope_public_id": "218d908c-1fb7-4e7c-9562-36248e0c730b",
+      "revision": 1,
+      "config_version": "2.1.0",
+      "config": {
+        "behaviors": {
+          "tracking": {
+            "recovery_seconds": 2.0
+          }
+        }
+      },
+      "checksum": "26a122fc2f1d90e8a020c1420153099651cb892895071124f868831862b6e15c",
+      "is_active": false,
+      "created_by_user_id": 1,
+      "created_at": "2026-11-29T11:33:50.884804+00:00"
+    },
+    {
+      "id": 16,
+      "scope": "camera",
+      "scope_public_id": "5d986a79-e5d7-4c0e-9e8b-56fe26ba673c",
+      "revision": 1,
+      "config_version": "2.1.0",
+      "config": {
+        "behaviors": {
+          "tracking": {
+            "recovery_seconds": 2.0
+          }
+        }
+      },
+      "checksum": "26a122fc2f1d90e8a020c1420153099651cb892895071124f868831862b6e15c",
+      "is_active": false,
+      "created_by_user_id": 1,
+      "created_at": "2026-11-29T11:33:50.979788+00:00"
+    },
+    {
+      "id": 17,
+      "scope": "camera",
+      "scope_public_id": "55c9efa3-4752-458a-920e-220143b2f9cc",
+      "revision": 2,
+      "config_version": "2.1.0",
+      "config": {
+        "behaviors": {
+          "presence": {
+            "enabled": true,
+            "threshold_seconds": 5
+          }
+        }
+      },
+      "checksum": "1e11cf050f43f3628df77599957627a10faec9fa95eba8a3f84507a6fd29ccf1",
+      "is_active": false,
+      "created_by_user_id": 1,
+      "created_at": "2026-11-29T12:03:00.525456+00:00"
+    },
+    {
+      "id": 18,
+      "scope": "camera",
+      "scope_public_id": "702cd576-bb6c-4d3e-a228-97603c02a249",
+      "revision": 2,
+      "config_version": "2.1.0",
+      "config": {
+        "behaviors": {
+          "gathering": {
+            "enabled": true,
+            "threshold_seconds": 5
+          }
+        }
+      },
+      "checksum": "c6ac9716116578d7e80550f140bd4306a42b70861cad6fc9d7d6ca3a9cf787d4",
+      "is_active": false,
+      "created_by_user_id": 1,
+      "created_at": "2026-11-29T12:03:01.0135+00:00"
+    },
+    {
+      "id": 19,
+      "scope": "camera",
+      "scope_public_id": "57f04b20-a282-459b-ae2a-3aae23cf37a3",
+      "revision": 2,
+      "config_version": "2.1.0",
+      "config": {
+        "behaviors": {
+          "gathering": {
+            "enabled": true,
+            "threshold_seconds": 5
+          }
+        }
+      },
+      "checksum": "c6ac9716116578d7e80550f140bd4306a42b70861cad6fc9d7d6ca3a9cf787d4",
+      "is_active": false,
+      "created_by_user_id": 1,
+      "created_at": "2026-11-29T12:03:01.455725+00:00"
+    },
+    {
+      "id": 20,
+      "scope": "global",
+      "scope_public_id": null,
+      "revision": 2,
+      "config_version": "2.1.0",
+      "config": {
+        "behaviors": {
+          "presence": {
+            "enabled": false
+          }
+        },
+        "association": {
+          "person_moto": {
+            "enabled": false
+          }
+        }
+      },
+      "checksum": "dbe62b311b6871b35244e34d43d63acb7a72f4ea04960f69ba8cfabf53711956",
+      "is_active": false,
+      "created_by_user_id": 1,
+      "created_at": "2026-11-29T12:03:01.782857+00:00"
+    },
+    {
+      "id": 21,
+      "scope": "camera",
+      "scope_public_id": "d7c668ac-da24-4d21-815e-026e28f4e6f9",
+      "revision": 1,
+      "config_version": "2.1.0",
+      "config": {
+        "behaviors": {
+          "tracking": {
+            "recovery_seconds": 2.0,
+            "recovery_distance_ratio": 0.12
+          }
+        }
+      },
+      "checksum": "562ffc3cf1919fabde44f01faef0505b770db5a39de3e18630936c700006f02b",
+      "is_active": false,
+      "created_by_user_id": 1,
+      "created_at": "2026-11-29T12:04:56.604355+00:00"
+    },
+    {
+      "id": 28,
+      "scope": "roi",
+      "scope_public_id": "9e13234a-481a-448b-9abe-7bba8edb11b1",
+      "revision": 2,
+      "config_version": "3.0.0",
+      "config": {
+        "behaviors": {
+          "near_moto": {
+            "enabled": true,
+            "schedules": [
+              {
+                "end": "12:00",
+                "days": [
+                  1,
+                  2,
+                  3,
+                  4,
+                  5,
+                  6,
+                  7
+                ],
+                "start": "00:00"
+              },
+              {
+                "end": "00:00",
+                "days": [
+                  1,
+                  2,
+                  3,
+                  4,
+                  5,
+                  6,
+                  7
+                ],
+                "start": "12:00"
+              }
+            ]
+          }
+        }
+      },
+      "checksum": "5906ad8a55f113a51512ff9dedc25bbaacb40f9a94c77da62419ddf14f3024fb",
+      "is_active": true,
+      "created_by_user_id": 1,
+      "created_at": "2026-11-29T14:55:58.800769+00:00"
+    },
+    {
+      "id": 29,
+      "scope": "roi",
+      "scope_public_id": "4769d825-75f3-4f5c-9738-5e099192bce0",
+      "revision": 2,
+      "config_version": "3.0.0",
+      "config": {
+        "timing": {
+          "debounce_seconds": 0.5
+        }
+      },
+      "checksum": "6ec71c331b2feb9d2cfc26e30ffd006363689c9b3926e2a47bbe939f9796cc48",
+      "is_active": true,
+      "created_by_user_id": 1,
+      "created_at": "2026-11-29T14:55:58.800769+00:00"
+    },
+    {
+      "id": 30,
+      "scope": "roi",
+      "scope_public_id": "a092df42-dc0f-49d8-b6de-c7803cbc9655",
+      "revision": 3,
+      "config_version": "3.0.0",
+      "config": {
+        "behaviors": {
+          "near_moto": {
+            "enabled": true,
+            "schedules": [
+              {
+                "end": "12:00",
+                "days": [
+                  1,
+                  2,
+                  3,
+                  4,
+                  5,
+                  6,
+                  7
+                ],
+                "start": "00:00"
+              },
+              {
+                "end": "00:00",
+                "days": [
+                  1,
+                  2,
+                  3,
+                  4,
+                  5,
+                  6,
+                  7
+                ],
+                "start": "12:00"
+              }
+            ],
+            "distance_ratio": 0.1
+          }
+        }
+      },
+      "checksum": "818f785f2a9088c11a236e05642f6944cf28543ea27d64cdd5ba90c6550679b0",
+      "is_active": true,
+      "created_by_user_id": 1,
+      "created_at": "2026-11-29T14:55:58.800769+00:00"
+    },
+    {
+      "id": 31,
+      "scope": "camera",
+      "scope_public_id": "218d908c-1fb7-4e7c-9562-36248e0c730b",
+      "revision": 2,
+      "config_version": "3.0.0",
+      "config": {
+        "behaviors": {
+          "tracking": {
+            "recovery_seconds": 2.0
+          }
+        }
+      },
+      "checksum": "26a122fc2f1d90e8a020c1420153099651cb892895071124f868831862b6e15c",
+      "is_active": true,
+      "created_by_user_id": 1,
+      "created_at": "2026-11-29T14:55:58.800769+00:00"
+    },
+    {
+      "id": 32,
+      "scope": "camera",
+      "scope_public_id": "5d986a79-e5d7-4c0e-9e8b-56fe26ba673c",
+      "revision": 2,
+      "config_version": "3.0.0",
+      "config": {
+        "behaviors": {
+          "tracking": {
+            "recovery_seconds": 2.0
+          }
+        }
+      },
+      "checksum": "26a122fc2f1d90e8a020c1420153099651cb892895071124f868831862b6e15c",
+      "is_active": true,
+      "created_by_user_id": 1,
+      "created_at": "2026-11-29T14:55:58.800769+00:00"
+    },
+    {
+      "id": 33,
+      "scope": "camera",
+      "scope_public_id": "55c9efa3-4752-458a-920e-220143b2f9cc",
+      "revision": 3,
+      "config_version": "3.0.0",
+      "config": {
+        "behaviors": {
+          "presence": {
+            "enabled": true,
+            "threshold_seconds": 5
+          }
+        }
+      },
+      "checksum": "1e11cf050f43f3628df77599957627a10faec9fa95eba8a3f84507a6fd29ccf1",
+      "is_active": true,
+      "created_by_user_id": 1,
+      "created_at": "2026-11-29T14:55:58.800769+00:00"
+    },
+    {
+      "id": 34,
+      "scope": "camera",
+      "scope_public_id": "702cd576-bb6c-4d3e-a228-97603c02a249",
+      "revision": 3,
+      "config_version": "3.0.0",
+      "config": {
+        "behaviors": {
+          "gathering": {
+            "enabled": true,
+            "threshold_seconds": 5
+          }
+        }
+      },
+      "checksum": "c6ac9716116578d7e80550f140bd4306a42b70861cad6fc9d7d6ca3a9cf787d4",
+      "is_active": true,
+      "created_by_user_id": 1,
+      "created_at": "2026-11-29T14:55:58.800769+00:00"
+    },
+    {
+      "id": 35,
+      "scope": "camera",
+      "scope_public_id": "57f04b20-a282-459b-ae2a-3aae23cf37a3",
+      "revision": 3,
+      "config_version": "3.0.0",
+      "config": {
+        "behaviors": {
+          "gathering": {
+            "enabled": true,
+            "threshold_seconds": 5
+          }
+        }
+      },
+      "checksum": "c6ac9716116578d7e80550f140bd4306a42b70861cad6fc9d7d6ca3a9cf787d4",
+      "is_active": true,
+      "created_by_user_id": 1,
+      "created_at": "2026-11-29T14:55:58.800769+00:00"
+    },
+    {
+      "id": 36,
+      "scope": "global",
+      "scope_public_id": null,
+      "revision": 3,
+      "config_version": "3.0.0",
+      "config": {
+        "behaviors": {
+          "presence": {
+            "enabled": false
+          }
+        },
+        "association": {
+          "person_moto": {
+            "enabled": false
+          }
+        }
+      },
+      "checksum": "dbe62b311b6871b35244e34d43d63acb7a72f4ea04960f69ba8cfabf53711956",
+      "is_active": true,
+      "created_by_user_id": 1,
+      "created_at": "2026-11-29T14:55:58.800769+00:00"
+    },
+    {
+      "id": 37,
+      "scope": "camera",
+      "scope_public_id": "d7c668ac-da24-4d21-815e-026e28f4e6f9",
+      "revision": 2,
+      "config_version": "3.0.0",
+      "config": {
+        "behaviors": {
+          "tracking": {
+            "recovery_seconds": 2.0,
+            "recovery_distance_ratio": 0.12
+          }
+        }
+      },
+      "checksum": "562ffc3cf1919fabde44f01faef0505b770db5a39de3e18630936c700006f02b",
+      "is_active": true,
+      "created_by_user_id": 1,
+      "created_at": "2026-11-29T14:55:58.800769+00:00"
+    }
+  ]
+}

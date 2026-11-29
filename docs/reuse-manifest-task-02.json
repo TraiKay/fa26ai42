@@ -1,0 +1,126 @@
+{
+  "schema_version": "1.0.0",
+  "task": 2,
+  "generated_on": "2026-10-28",
+  "entries": [
+    {
+      "source": "src/utils/logger.py",
+      "source_sha256": "A4D9F8960220C430F079AB2E4DFC6E2F3B37904FD517ED4E04B8AE8373856DCE",
+      "destination": "reuse_project/ai-worker/app/shared/logging.py",
+      "destination_sha256": "266128ADA3617226AFCADCD88C5A4CAC61EA7C1A17097AA76DFA7F8D38F94ABA",
+      "reuse_mode": "adapted",
+      "reason": "Keep get_logger interface; replace Loguru import-time configuration with standard logging."
+    },
+    {
+      "source": "src/core/detector.py",
+      "source_sha256": "43EB4BD2FE093B81C6322AC48DB15295E01170CFB3AC2E9C18A64C18C19961C0",
+      "destination": "reuse_project/ai-worker/app/detection/detector.py",
+      "destination_sha256": "E32342B03765E6086A2DE73DC78ECFE92E12B59A65F08CD558FD37AC4786631E",
+      "reuse_mode": "adapted",
+      "reason": "Keep Detection/interface and Ultralytics result conversion; inject the five-class mapping from config."
+    },
+    {
+      "source": "src/core/tracker.py",
+      "source_sha256": "0DEC34E5B81773FA01537DF3B9152DB2DCF1EF3B694287031AE7E336DECC7F22",
+      "destination": "reuse_project/ai-worker/app/tracking/tracker.py",
+      "destination_sha256": "9D5410E071D8ABE2B871377BA8C828B9956C207DE63ABE159094D9AEB241AEE3",
+      "reuse_mode": "adapted",
+      "reason": "Keep ByteTrack adapter and short histories; Task 03 moved class voting into TrackStateManager."
+    },
+    {
+      "source": "src/core/track_history_manager.py",
+      "source_sha256": "5CD807EF952A19332E925CD6E249282DA0315C2C342F48C7301F9EA8B3786524",
+      "destination": "reuse_project/check2delete/ai-worker/app/tracking/track_history_manager.py",
+      "destination_sha256": "6DFE3C0E28BF8C4D02ACC55BCBC70B61799810A6CB2168E8997E585FE108F75B",
+      "reuse_mode": "adapted",
+      "reason": "Task 02 candidate retained for audit but moved to check2delete in Task 03 after TrackStateManager replaced it."
+    },
+    {
+      "source": "src/core/zone_manager.py",
+      "source_sha256": "A865F08603AD723D36B22BEABD4F6895FB6194785E335409CC41785AD90751EC",
+      "destination": "reuse_project/ai-worker/app/zones/zone_manager.py",
+      "destination_sha256": "63CBAD3A1C1915670EBC2D0B382A601243C8AED0DAE7C1B33DA86EC130317E12",
+      "reuse_mode": "adapted",
+      "reason": "Keep polygon/point lookup; Task 04 added immutable per-ROI rule parameters for loitering dwell."
+    },
+    {
+      "source": "src/engines/debounce.py",
+      "source_sha256": "5207CA44E84D46A57DDEB0C7166EB1963B0ADC3B68F2E9388550A0EAF854C9A2",
+      "destination": "reuse_project/ai-worker/app/events/debounce.py",
+      "destination_sha256": "90457E1756B4C511FCAE63E21A753D624ED56B82A82D2F39C70D09DAB1AFFF29",
+      "reuse_mode": "adapted",
+      "reason": "Keep time-based confirmation state; require caller-provided source timestamps."
+    },
+    {
+      "source": "src/utils/geometry.py",
+      "source_sha256": "C22DB9FD448F3E0711DF1E17737D6566A3C914BE40006EE66755B8F461D95896",
+      "destination": "reuse_project/ai-worker/app/geometry/geometry.py",
+      "destination_sha256": "1316FB3875E864678D79FE0824C414427476B8E30CE1601B4B3F2289392143EA",
+      "reuse_mode": "adapted",
+      "reason": "Keep geometry functions and strict edge semantics; remove Shapely from the pure seam."
+    },
+    {
+      "source": "src/utils/zone_drawer.py",
+      "source_sha256": "2C5472B21B128EA4B21F20991C16D21EAAAD52A631D70489066FCEB97D615266",
+      "destination": "reuse_project/tools/calibration/zone_drawer.py",
+      "destination_sha256": "FD6606307E2C348A8EFD8329D68AA6E81CD7FDDF68E41B3CBF48C7B20984AD5D",
+      "reuse_mode": "adapted",
+      "reason": "Keep scale/parse/serialize helpers; persist security ROI fields only."
+    },
+    {
+      "source": "src/pages/zone_drawing_page.py",
+      "source_sha256": "CFC2F348DAD9573DB4D464C6FB419E8E9634036B25D9147A8D573B2FE5206103",
+      "destination": "reuse_project/tools/calibration/zone_drawing_page.py",
+      "destination_sha256": "883AA664C57E126B2C8BAA49EE936B83F870733426D96D0977DA36A0DD47086A",
+      "reuse_mode": "partial-adaptation",
+      "reason": "Keep video-frame and polygon drawing helpers; defer the full Streamlit security form to Task 06."
+    },
+    {
+      "source": "src/output/evidence_cropper.py",
+      "source_sha256": "222606CE07109C49C06C49C5E79F0D1D56BC7657393958C29CD5FD9E332F1E28",
+      "destination": "reuse_project/ai-worker/app/media/evidence_cropper.py",
+      "destination_sha256": "25283DB209C4BAE1D939F7EE3D181A6C74CA796EBB21A7F4E4B0B68CE053282C",
+      "reuse_mode": "adapted",
+      "reason": "Keep bounded bbox crop and file writing; key output by security event ID."
+    },
+    {
+      "source": "src/output/video_writer.py",
+      "source_sha256": "7E5D2D6E26A0A4D495B5755D90EC76E10D5CAC614BAAB81811CADE8141C37BB5",
+      "destination": "reuse_project/ai-worker/app/media/video_writer.py",
+      "destination_sha256": "DA5A55DFC77CBCA4C4D2A4087B7D5A13F1FE609A68628ADA43E14D7271F5124E",
+      "reuse_mode": "adapted",
+      "reason": "Keep OpenCV writer lifecycle and constrain output paths to the configured root."
+    },
+    {
+      "source": "src/output/visualizer.py",
+      "source_sha256": "AA46E1E62E1A7D3DD213BBF639DDA2C0D6BFABB103AFF4795FE20F1C912E56EF",
+      "destination": "reuse_project/ai-worker/app/visualization/visualizer.py",
+      "destination_sha256": "57373138657BE9822ABD93A725DF6F964A5127D957C9B66B28FFE26B7914D789",
+      "reuse_mode": "adapted",
+      "reason": "Keep overlay rendering; remove traffic rule-engine and plate display dependencies."
+    },
+    {
+      "source": "tests/test_geometry.py",
+      "source_sha256": "ABED2D29535B43CFABFAA4314AA8BF4A45CE2CC2F7A9914B7268E7DD0EBA6DCF",
+      "destination": "reuse_project/ai-worker/tests/unit/test_geometry.py",
+      "destination_sha256": "88573BE7CB40F8B1F5E9EF14FB06EC174341C5B45D75004EF761960E68F30BF8",
+      "reuse_mode": "adapted-test",
+      "reason": "Preserve geometry behavior and add edge, invalid-shape and IoU coverage."
+    },
+    {
+      "source": "tests/test_zone_manager.py",
+      "source_sha256": "65FF24F195A561B1CEFB60BC2936AD8275CB5259C1B32590D495AB43A300D160",
+      "destination": "reuse_project/ai-worker/tests/unit/test_zone_manager.py",
+      "destination_sha256": "4245F399A1A697E4FD99BFC8BA765E15D353C1486B4C44FD1BC910998013993F",
+      "reuse_mode": "adapted-test",
+      "reason": "Security ROI behavior plus Task 04 coverage for per-ROI loitering rule parameters."
+    }
+  ],
+  "excluded_sources": [
+    {
+      "source": "tests/test_motion_classifier.py",
+      "source_sha256": "B5C7F05D0A74E4B2092C05E40DEC4C2B30889F01B8AD318AA4BE2CF72A14BFFB",
+      "reason": "Tests stopping, crossing and wrong-way traffic behavior outside FA26AI42 scope."
+    }
+  ]
+}

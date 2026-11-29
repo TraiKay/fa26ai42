@@ -1,0 +1,45 @@
+[project]
+name = "fa26ai42-ai-worker"
+version = "0.1.0"
+description = "AI inference worker for the FA26AI42 residential surveillance project"
+requires-python = "==3.12.*"
+dependencies = [
+    "numpy==2.2.6",
+    "opencv-python==4.12.0.88",
+    "lap==0.5.12",
+    "redis==8.1.0",
+    "torch==2.7.1+cu128",
+    "torchvision==0.22.1+cu128",
+    "ultralytics==8.4.189",
+]
+
+[dependency-groups]
+dev = [
+    "pytest==8.4.2",
+    "pytest-cov==7.0.0",
+]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+python_files = ["test_*.py"]
+python_classes = ["Test*"]
+python_functions = ["test_*"]
+addopts = ["--strict-config", "--strict-markers"]
+markers = [
+    "integration: requires model or video runtime dependencies",
+]
+
+[tool.uv]
+environments = [
+    "sys_platform == 'win32'",
+    "sys_platform == 'linux'",
+]
+
+[[tool.uv.index]]
+name = "pytorch-cu128"
+url = "https://download.pytorch.org/whl/cu128"
+explicit = true
+
+[tool.uv.sources]
+torch = { index = "pytorch-cu128" }
+torchvision = { index = "pytorch-cu128" }
