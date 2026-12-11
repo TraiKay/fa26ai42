@@ -16,20 +16,21 @@ __pycache__/
 
 # JavaScript
 node_modules/
-dist/
-coverage/
+/frontend/dist/
+/desktop/dist/
+/frontend/coverage/
 
 # Models and generated media
 models/*.pt
-media/
-outputs/
+/media/
+/outputs/
 
 # Quarantined source and local reports remain on disk, outside releases
 /check2delete/
 /docs-ai/designs/
 .coverage
 .coverage.*
-htmlcov/
+/htmlcov/
 *.tsbuildinfo
 
 # Model artifacts, database exports, private keys and local archives
