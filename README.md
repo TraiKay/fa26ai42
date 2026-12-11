@@ -10,7 +10,7 @@
 
 **FA26AI42** is a residential security monitoring system powered by **YOLOv10 + ByteTrack**, **FastAPI**, **React + TypeScript**, **PostgreSQL 17**, **Redis 8.8**, **Nginx**, and an optional **Windows WebView2 Desktop Client** (`desktop/`).
 
-It detects security rules (`intrusion`, `restricted`, `loitering`) and behavior rules (`long_presence`, `person_near_moto`), tracks canonical object IDs across live frames, records JPEG snapshots and H.264 MP4 evidence clips, dispatches real-time alerts (Dashboard SSE, Telegram, Gmail), and provides full runtime camera rule & overlay configuration without interrupting active tracking sessions.
+It detects security rules (`intrusion`, `restricted`, `loitering`) and behavior rules (`long_presence`, `person_near_moto`, `gathering`), tracks canonical object IDs across live frames, records JPEG snapshots and H.264 MP4 evidence clips, dispatches real-time alerts (Dashboard SSE, Telegram, Gmail), and provides full runtime camera rule & overlay configuration without interrupting active tracking sessions.
 
 ### 1. Repository Structure
 
@@ -26,8 +26,6 @@ It detects security rules (`intrusion`, `restricted`, `loitering`) and behavior 
 | `docs/diagrams/` | Architecture & business logic flow diagrams (HTML/PNG, bilingual VI/EN) |
 | `tools/` | Contract & configuration validator (`validate_contracts.mjs`) and ROI calibration utilities |
 | `requirement.txt` | Unified `pip install -r requirement.txt` Python dependency manifest (`Python 3.12`) |
-| `docs/environment-inventory.txt` | Detailed environment, lockfile, and container image inventory |
-| `docs/versions.md` | Verified library, model, and runtime versions |
 
 ---
 
@@ -178,11 +176,11 @@ Backend strictly enforces permissions on every endpoint:
    - Switch between **`Full`**, **`1 camera`**, **`4 cameras`**, and **`8 cameras`** layouts (max `8` concurrent active AI camera streams; extra cameras queue).
    - Click **`Stream`** to open the edge-to-edge monitoring wall (`/stream`) in a dedicated window (`8` slots with `X` on empty slots, custom `4`-slot selector, or `1`-slot mode with Prev/Next navigation; click any camera tile to jump to its Events).
 5. **Configure Rules & Overlay per Camera (`1 camera` -> `Camera config`):**
-   - **Detection rules tab:** Independently toggle all 5 rules (`Intrusion`, `Restricted area`, `Loitering in ROI`, `Long presence`, `Person near motorbike`), edit the camera-wide threshold (`Threshold (s)`) for `Long presence`, and click **Configure scope** on ROI rules to select **Full frame** or **Drawn ROIs**.
+   - **Detection rules tab:** Independently toggle all 6 rules (`Intrusion`, `Restricted area`, `Loitering in ROI`, `Long presence`, `Person near motorbike`, `Gathering`), edit camera-wide thresholds (`Threshold (s)`) for `Long presence` and `Gathering`, and click **Configure scope** on ROI rules to select **Full frame** or **Drawn ROIs**.
    - **Person near motorbike:** Adjust **Approach wait time before alert (s)** (default `5s`), check **Always on (24/7)**, or configure day/time schedules (supports overnight windows like `22:00`–`05:00`).
    - Click **Save camera config** (`Saved · rev N` -> `AI applied` when AI Worker ACKs via Redis without interrupting tracking of unchanged cameras).
    - **Display tab:** Independently toggle bounding boxes, object/ID labels, and label CSS font size (`Auto` or `>= 10 px`) locally in your browser.
-   - **Track highlight colors:** **Green** = Normal, **Yellow** = Warning (`Loitering`, `Person near motorbike`, `Long presence`), **Red** = Violation (`Intrusion`, `Restricted`), latched per track within the active session.
+   - **Track highlight colors:** **Green** = Normal, **Yellow** = Warning (`Loitering`, `Person near motorbike`, `Gathering`, `Long presence`), **Red** = Violation (`Intrusion`, `Restricted`), latched per track within the active session.
 6. **Review & Handle Events (`Events`):**
    - Filter by camera, event type, or status chips (`Unhandled`, `High+`, `Today`, `Handled`); use `J`/`K` (navigate), `Enter` (open), `A` (resolve), `F` (false alarm).
    - Inspect **Overview** snapshot, **Evidence clip** (with interactive SVG ROI overlay toggle and **Download video with ROI overlay**), and **History**.
@@ -234,7 +232,7 @@ pytest
 
 **FA26AI42** là hệ thống giám sát an ninh và phát hiện hành vi khu dân cư sử dụng **YOLOv10 + ByteTrack**, **FastAPI**, **React + TypeScript**, **PostgreSQL 17**, **Redis 8.8**, **Nginx** và tùy chọn **Desktop Client trên Windows** (`desktop/` dùng Microsoft Edge WebView2).
 
-Hệ thống phát hiện nhóm luật an ninh (`Xâm nhập`, `Vi phạm vùng cấm`, `Lảng vảng`) và nhóm hành vi (`Hiện diện lâu`, `Người ở gần xe máy`), theo dõi ID đối tượng xuyên khung hình, xuất ảnh/clip MP4 H.264 bằng chứng, gửi cảnh báo thời gian thực (Dashboard SSE, Telegram, Gmail) và cho phép cấu hình từng camera mà không ngắt phiên theo dõi.
+Hệ thống phát hiện nhóm luật an ninh (`Xâm nhập`, `Vi phạm vùng cấm`, `Lảng vảng`) và nhóm hành vi (`Hiện diện lâu`, `Người ở gần xe máy`, `Tụ tập tại chỗ`), theo dõi ID đối tượng xuyên khung hình, xuất ảnh/clip MP4 H.264 bằng chứng, gửi cảnh báo thời gian thực (Dashboard SSE, Telegram, Gmail) và cho phép cấu hình từng camera mà không ngắt phiên theo dõi.
 
 ### 1. Cấu trúc thư mục chính
 
@@ -250,8 +248,6 @@ Hệ thống phát hiện nhóm luật an ninh (`Xâm nhập`, `Vi phạm vùng 
 | `docs/diagrams/` | Sơ đồ kiến trúc pipeline AI & luồng xử lý nghiệp vụ (HTML/PNG, VI/EN) |
 | `tools/` | Công cụ kiểm tra hợp đồng & schema (`validate_contracts.mjs`) và hỗ trợ vẽ vùng ROI (`calibration/`) |
 | `requirement.txt` | File cài đặt thư viện Python gộp chuẩn `pip install -r requirement.txt` (`Python 3.12`) |
-| `docs/environment-inventory.txt` | Inventory chi tiết toàn bộ môi trường, lockfile và digest Docker image |
-| `docs/versions.md` | Lịch sử các phiên bản thư viện, model và runtime đã kiểm chứng |
 
 ---
 
@@ -401,11 +397,11 @@ Backend kiểm tra quyền trên mọi API:
    - Chuyển nhanh chế độ **`Toàn bộ` / `1` / `4` / `8` camera** (hệ thống xử lý AI tối đa `8` camera bật cùng lúc; camera vượt suất sẽ ở trạng thái chờ).
    - Bấm nút **`Stream`** để mở màn hình giám sát tràn viền (`/stream`) trong cửa sổ mới: hỗ trợ `8` màn hình (ô trống hiện dấu `X`), chọn nhanh `4` màn tùy ý, hoặc `1` màn có nút chuyển `Trước / Sau`. Click vào từng ô camera để đi thẳng tới lịch sử cảnh báo của camera đó.
 5. **Cấu hình phát hiện & hiển thị theo camera (`1 camera` -> nút Cấu hình):**
-   - **Tab Luật phát hiện:** Bật/tắt độc lập 5 luật (`Xâm nhập`, `Vi phạm vùng cấm`, `Lảng vảng trong ROI`, `Hiện diện lâu`, `Người ở gần xe máy`); chỉnh trực tiếp ngưỡng giây cho `Hiện diện lâu`; bấm **Thiết lập phạm vi** để chọn **Toàn khung hình** hoặc **ROI đã vẽ**.
+   - **Tab Luật phát hiện:** Bật/tắt độc lập 6 luật (`Xâm nhập`, `Vi phạm vùng cấm`, `Lảng vảng trong ROI`, `Hiện diện lâu`, `Người ở gần xe máy`, `Tụ tập tại chỗ`); chỉnh trực tiếp ngưỡng giây cho `Hiện diện lâu` / `Tụ tập tại chỗ`; bấm **Thiết lập phạm vi** để chọn **Toàn khung hình** hoặc **ROI đã vẽ**.
    - **Luật Người ở gần xe máy:** Tùy chỉnh **Thời gian tiếp cận trước khi bắt (giây)** (mặc định `5s`), tick **Bật suốt (24/7)** hoặc thiết lập lịch khung giờ (hỗ trợ khung qua đêm `22:00`–`05:00`).
    - Bấm **Lưu cấu hình camera** và theo dõi nhãn trạng thái ở đầu popup (`Đã lưu · rev N` -> `AI đã áp dụng` khi AI Worker xác nhận qua Redis).
    - **Tab Hiển thị:** Bật/tắt bounding box, nhãn đối tượng/ID và cỡ chữ (`Tự động` hoặc cố định `>= 10 CSS px`) cục bộ theo từng trình duyệt/camera với khung xem trước.
-   - **Quy ước màu khung đối tượng:** **Xanh lá** = Bình thường, **Vàng** = Cảnh báo (`Lảng vảng`, `Người ở gần xe`, `Hiện diện lâu`), **Đỏ** = Vi phạm (`Xâm nhập`, `Vùng cấm`) — giữ sticky highlight suốt phiên của track cho tới khi kết thúc phiên.
+   - **Quy ước màu khung đối tượng:** **Xanh lá** = Bình thường, **Vàng** = Cảnh báo (`Lảng vảng`, `Người ở gần xe`, `Tụ tập`, `Hiện diện lâu`), **Đỏ** = Vi phạm (`Xâm nhập`, `Vùng cấm`) — giữ sticky highlight suốt phiên của track cho tới khi kết thúc phiên.
 6. **Xử lý sự kiện & Kho lưu video (`Sự kiện`):**
    - Lọc theo camera, loại sự kiện hoặc chip (`Chưa xử lý`, `Cao trở lên`, `Hôm nay`, `Đã xử lý`); hỗ trợ phím tắt (`J`/`K` chọn dòng, `Enter` mở chi tiết, `A` xử lý, `F` báo nhầm).
    - Xem ảnh toàn khung, **Clip bằng chứng** (có nút bật/tắt khung ROI và **Tải video có khung ROI**) và lịch sử xử lý.
@@ -452,6 +448,5 @@ pytest
 
 ### Related Documentation / Tài liệu liên quan
 - [API & Schema Contracts](docs/contracts/README.md)
-- [AI & Business Logic Diagrams](docs/diagrams/index.html) | [AI & Business Logic Report (VI)](docs/reports/luong-ai-va-logic-nghiep-vu-20261211.md)
+- [AI & Business Logic Diagrams](docs/diagrams/index.html)
 - [Infrastructure & Compose Guide](infra/README.md) | [Configuration Reference](config/README.md)
-- [Environment Inventory](docs/environment-inventory.txt) | [Verified Versions History](docs/versions.md)
