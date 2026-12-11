@@ -1,0 +1,285 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>FA26AI42 Person Near Motorbike Logic · Luồng trạng thái luật Gần xe máy</title>
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Geist:wght@400;500;600&family=Geist+Mono:wght@400;500;600&family=Noto+Serif:ital@0;1&family=Noto+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    :root {
+      --color-paper:       #f5f5f5;
+      --color-ink:         #18202d;
+      --color-muted:       #475569;
+      --color-soft:        #526075;
+      --color-rule:        rgba(24,32,45,0.12);
+      --color-accent:      #c62839;
+      --font-sans:   'Geist', 'Noto Sans', system-ui, sans-serif;
+      --font-serif:  'Instrument Serif', 'Noto Serif', 'Times New Roman', serif;
+      --font-mono:   'Geist Mono', ui-monospace, Menlo, monospace;
+    }
+    body { font-family: var(--font-sans); background: var(--color-paper); min-height: 100vh; padding: 2.5rem 2rem; color: var(--color-ink); }
+    .container { max-width: 1320px; margin: 0 auto; }
+    .topbar { display: flex; justify-content: space-between; align-items: center; gap: 1rem; margin-bottom: 1.5rem; flex-wrap: wrap; }
+    .nav-links { display: flex; gap: 0.75rem; font-family: var(--font-mono); font-size: 0.72rem; letter-spacing: 0.06em; }
+    .nav-links a { color: var(--color-muted); text-decoration: none; border-bottom: 1px solid transparent; padding-bottom: 2px; }
+    .nav-links a:hover, .nav-links a.active { color: var(--color-accent); border-bottom-color: var(--color-accent); }
+    .lang-switch { font-family: var(--font-mono); font-size: 0.72rem; letter-spacing: 0.06em; color: #2e5aa8; text-decoration: none; border: 1px solid var(--color-rule); border-radius: 4px; padding: 4px 10px; background: #ffffff; }
+    .lang-switch:hover { border-color: var(--color-accent); color: var(--color-accent); }
+    .header { margin-bottom: 2rem; }
+    .header-eyebrow { font-family: var(--font-mono); font-size: 0.68rem; font-weight: 500; letter-spacing: 0.16em; text-transform: uppercase; color: var(--color-muted); margin-bottom: 0.65rem; }
+    h1 { font-family: var(--font-serif); font-size: clamp(1.75rem, 3vw + 0.9rem, 2.5rem); font-weight: 400; letter-spacing: -0.02em; line-height: 1.12; margin-bottom: 0.5rem; }
+    .subtitle { font-size: 0.96rem; line-height: 1.55; color: var(--color-muted); max-width: 78ch; }
+    .diagram-container { width: 100%; overflow-x: auto; background: transparent; border: none; padding: 0; }
+    svg { width: 100%; min-width: 1280px; display: block; }
+    @media print { .diagram-container { overflow-x: visible; } svg { min-width: 0; } }
+    .cards { display: grid; grid-template-columns: 1.1fr 1fr 1fr; gap: 1rem; margin-top: 1.5rem; }
+    @media (max-width: 900px) { .cards { grid-template-columns: 1fr; } }
+    .card { background: #ffffff; border-radius: 6px; border: 1px solid var(--color-rule); padding: 1.25rem; }
+    .card .eyebrow { font-family: var(--font-mono); font-size: 0.56rem; letter-spacing: 0.16em; text-transform: uppercase; color: var(--color-soft); margin-bottom: 0.5rem; }
+    .card-header { display: flex; align-items: center; gap: 0.6rem; margin-bottom: 0.875rem; padding-bottom: 0.75rem; border-bottom: 1px solid rgba(24,32,45,0.08); }
+    .card-dot { width: 7px; height: 7px; border-radius: 50%; flex-shrink: 0; }
+    .card-dot.ink { background: var(--color-ink); }
+    .card-dot.coral { background: var(--color-accent); }
+    .card-dot.muted { background: var(--color-muted); }
+    .card h3 { font-size: 0.88rem; font-weight: 600; color: var(--color-ink); }
+    .card p, .card ul { color: var(--color-muted); font-size: 0.8125rem; line-height: 1.55; list-style: none; }
+    .card li { margin-bottom: 0.35rem; padding-left: 0.875rem; position: relative; }
+    .card li::before { content: '—'; position: absolute; left: 0; color: rgba(24,32,45,0.28); font-size: 0.75rem; }
+    .footer { margin-top: 2rem; padding-top: 1.25rem; border-top: 1px solid rgba(24,32,45,0.10); font-family: var(--font-mono); font-size: 0.72rem; letter-spacing: 0.05em; color: var(--color-soft); display: flex; justify-content: space-between; flex-wrap: wrap; gap: 0.5rem; }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <div class="topbar">
+      <div class="nav-links">
+        <a href="index.html">INDEX / TỔNG QUAN</a>
+        <a href="01-ai-pipeline.html">01 · AI PIPELINE</a>
+        <a href="02-intrusion-logic.html">02 · INTRUSION / XÂM NHẬP</a>
+        <a href="03-loitering-logic.html">03 · LOITERING / LẢNG VẢNG</a>
+        <a href="04-person-near-moto-logic.html" class="active">04 · NEAR MOTO / GẦN XE</a>
+      </div>
+      <a class="lang-switch" href="en/04-person-near-moto-logic.html">ENGLISH ONLY →</a>
+    </div>
+
+    <div class="header">
+      <p class="header-eyebrow">04 · State Machine · Lifecycle Phase Map · Luật Người ở gần xe máy</p>
+      <h1>Person Near Motorbike Lifecycle · Luồng trạng thái luật Gần xe máy</h1>
+      <p class="subtitle">Schedule-aware behavior monitoring stationary motorbikes inside the configured scope. Once a parked motorbike is approached by a person and passes the confirmation countdown, both motorbike and person turn warning yellow (#ffd34f) and the person keeps sticky yellow across the session. / Luật theo lịch giám sát phát hiện xe máy đỗ yên trong vùng; khi có người đứng gần đủ thời gian đếm ngược, cả xe máy và người chuyển cảnh báo Vàng (#ffd34f) và giữ màu Vàng cho người suốt phiên.</p>
+    </div>
+
+    <div class="diagram-container">
+      <svg viewBox="0 0 1280 720" xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="near-moto-logic-title near-moto-logic-desc">
+        <title id="near-moto-logic-title">FA26AI42 Person Near Motorbike State Machine</title>
+        <desc id="near-moto-logic-desc">Lifecycle phase map of person near motorbike detection showing active rule and schedule gate, stationary motorbike verification, proximity association, confirmation countdown, active yellow warning highlight on motorbike and person, and sticky session outcome.</desc>
+        <defs>
+          <marker id="arrow" markerWidth="8" markerHeight="6" refX="7" refY="3" orient="auto">
+            <polygon points="0 0, 8 3, 0 6" fill="#475569"/>
+          </marker>
+          <marker id="arrow-accent" markerWidth="8" markerHeight="6" refX="7" refY="3" orient="auto">
+            <polygon points="0 0, 8 3, 0 6" fill="#c62839"/>
+          </marker>
+        </defs>
+
+        <!-- Layer 1: Background -->
+        <rect width="100%" height="100%" fill="#f5f5f5"/>
+
+        <!-- Layer 2: Horizontal Bands -->
+        <rect x="32" y="52" width="1216" height="140" rx="8" fill="rgba(24,32,45,0.025)" stroke="rgba(24,32,45,0.12)" stroke-width="0.8"/>
+        <rect x="44" y="56" width="108" height="12" rx="2" fill="#f5f5f5"/>
+        <text x="98" y="65" fill="#526075" font-size="7" font-family="'Geist Mono', ui-monospace, monospace" font-weight="500" text-anchor="middle" letter-spacing="0.12em">POLICY &amp; RESET</text>
+        <text x="160" y="65" fill="#526075" font-size="9" font-family="'Geist', 'Noto Sans', sans-serif" font-weight="500">· Lịch giờ &amp; Đặt lại</text>
+
+        <text x="44" y="248" fill="#526075" font-size="8" font-family="'Geist Mono', ui-monospace, monospace" font-weight="500" letter-spacing="0.14em">PRIMARY PHASES</text>
+        <text x="44" y="264" fill="#526075" font-size="9.5" font-family="'Geist', 'Noto Sans', sans-serif" font-weight="500">Xe đỗ -&gt; Gần xe máy</text>
+
+        <rect x="32" y="476" width="1216" height="140" rx="8" fill="rgba(24,32,45,0.025)" stroke="rgba(24,32,45,0.12)" stroke-width="0.8"/>
+        <rect x="44" y="480" width="96" height="12" rx="2" fill="#f5f5f5"/>
+        <text x="92" y="489" fill="#526075" font-size="7" font-family="'Geist Mono', ui-monospace, monospace" font-weight="500" text-anchor="middle" letter-spacing="0.12em">TERMINAL &amp; UI</text>
+        <text x="148" y="489" fill="#526075" font-size="9" font-family="'Geist', 'Noto Sans', sans-serif" font-weight="500">· Kết thúc &amp; Giữ màu</text>
+
+        <!-- Layer 3: Connectors -->
+        <line x1="34" y1="128" x2="76" y2="128" stroke="#475569" stroke-width="1.2" marker-end="url(#arrow)"/>
+        <line x1="248" y1="128" x2="536" y2="128" stroke="#475569" stroke-width="1" stroke-dasharray="5,4" marker-end="url(#arrow)"/>
+        <line x1="162" y1="168" x2="162" y2="284" stroke="#475569" stroke-width="1.2" marker-end="url(#arrow)"/>
+        <line x1="248" y1="326" x2="312" y2="326" stroke="#475569" stroke-width="1.2" marker-end="url(#arrow)"/>
+        <path d="M 398,284 V 224 Q 398,216 406,216 H 568 Q 576,216 576,208 V 168" fill="none" stroke="#475569" stroke-width="1" stroke-dasharray="5,4" marker-end="url(#arrow)"/>
+        <line x1="484" y1="326" x2="548" y2="326" stroke="#475569" stroke-width="1.2" marker-end="url(#arrow)"/>
+        <line x1="634" y1="284" x2="634" y2="168" stroke="#475569" stroke-width="1" stroke-dasharray="5,4" marker-end="url(#arrow)"/>
+        <line x1="720" y1="326" x2="784" y2="326" stroke="#475569" stroke-width="1.2" marker-end="url(#arrow)"/>
+        <path d="M 870,284 V 136 Q 870,128 862,128 H 732" fill="none" stroke="#475569" stroke-width="1" stroke-dasharray="5,4" marker-end="url(#arrow)"/>
+        <line x1="956" y1="326" x2="1020" y2="326" stroke="#c62839" stroke-width="1.4" marker-end="url(#arrow-accent)"/>
+        <line x1="1106" y1="368" x2="1106" y2="516" stroke="#c62839" stroke-width="1.4" marker-end="url(#arrow-accent)"/>
+
+        <!-- Layer 4: Connector label masks & text (only clean arrow labels, zero 1-2 or dist metrics) -->
+        <g font-family="'Geist Mono', ui-monospace, monospace" font-size="8" font-weight="500" letter-spacing="0.06em" text-anchor="middle" fill="#475569">
+          <rect x="38" y="108" width="28" height="12" rx="2" fill="#f5f5f5"/>
+          <text x="52" y="117">OBS</text>
+
+          <rect x="336" y="108" width="112" height="12" rx="2" fill="#f5f5f5"/>
+          <text x="392" y="117">OFF / OUTSIDE</text>
+
+          <rect x="172" y="220" width="96" height="12" rx="2" fill="#f5f5f5"/>
+          <text x="220" y="229">IN SCHEDULE</text>
+
+          <rect x="256" y="304" width="48" height="12" rx="2" fill="#f5f5f5"/>
+          <text x="280" y="313">IN ROI</text>
+
+          <rect x="440" y="196" width="76" height="12" rx="2" fill="#f5f5f5"/>
+          <text x="478" y="205">MOVED / LOST</text>
+
+          <rect x="492" y="304" width="48" height="12" rx="2" fill="#f5f5f5"/>
+          <text x="516" y="313">&gt;= 3.0S</text>
+
+          <rect x="642" y="220" width="84" height="12" rx="2" fill="#f5f5f5"/>
+          <text x="684" y="229">LEFT RANGE</text>
+
+          <rect x="728" y="304" width="52" height="12" rx="2" fill="#f5f5f5"/>
+          <text x="754" y="313">NEAR MOTO</text>
+
+          <rect x="756" y="108" width="84" height="12" rx="2" fill="#f5f5f5"/>
+          <text x="798" y="117">LEFT RANGE</text>
+
+          <rect x="964" y="304" width="48" height="12" rx="2" fill="#f5f5f5"/>
+          <text x="988" y="313" fill="#c62839">&gt;= 5.0S</text>
+
+          <rect x="1114" y="436" width="96" height="12" rx="2" fill="#f5f5f5"/>
+          <text x="1162" y="445" fill="#c62839">PERSON LEFT</text>
+        </g>
+
+        <circle cx="28" cy="128" r="6" fill="#18202d"/>
+
+        <!-- Layer 5: State Boxes (clean EN + VI without sublabels or 1-2 references) -->
+        <g text-anchor="middle">
+          <rect x="76" y="88" width="172" height="80" rx="8" fill="#f5f5f5"/>
+          <rect x="76" y="88" width="172" height="80" rx="8" fill="#ffffff" stroke="#18202d" stroke-width="1"/>
+          <rect x="84" y="96" width="44" height="12" rx="2" fill="none" stroke="rgba(24,32,45,0.35)" stroke-width="0.8"/>
+          <text x="106" y="105" fill="#475569" font-size="7" font-family="'Geist Mono', ui-monospace, monospace" letter-spacing="0.06em">GATE</text>
+          <text x="162" y="128" fill="#18202d" font-size="12" font-weight="600" font-family="'Geist', 'Noto Sans', sans-serif">Rule &amp; Schedule</text>
+          <text x="162" y="146" fill="#475569" font-size="10.5" font-family="'Geist', 'Noto Sans', sans-serif">Bật luật &amp; Khung giờ</text>
+        </g>
+
+        <g text-anchor="middle">
+          <rect x="536" y="88" width="196" height="80" rx="8" fill="#f5f5f5"/>
+          <rect x="536" y="88" width="196" height="80" rx="8" fill="rgba(24,32,45,0.04)" stroke="#475569" stroke-width="1" stroke-dasharray="3,3"/>
+          <rect x="544" y="96" width="48" height="12" rx="2" fill="none" stroke="rgba(71,85,105,0.45)" stroke-width="0.8"/>
+          <text x="568" y="105" fill="#475569" font-size="7" font-family="'Geist Mono', ui-monospace, monospace" letter-spacing="0.06em">RESET</text>
+          <text x="634" y="128" fill="#18202d" font-size="12" font-weight="600" font-family="'Geist', 'Noto Sans', sans-serif">Reset Tracking State</text>
+          <text x="634" y="146" fill="#475569" font-size="10.5" font-family="'Geist', 'Noto Sans', sans-serif">Đặt lại bộ đếm theo dõi</text>
+        </g>
+
+        <g text-anchor="middle">
+          <rect x="76" y="284" width="172" height="84" rx="8" fill="#f5f5f5"/>
+          <rect x="76" y="284" width="172" height="84" rx="8" fill="#ffffff" stroke="#18202d" stroke-width="1"/>
+          <rect x="84" y="292" width="60" height="12" rx="2" fill="none" stroke="rgba(24,32,45,0.35)" stroke-width="0.8"/>
+          <text x="114" y="301" fill="#475569" font-size="7" font-family="'Geist Mono', ui-monospace, monospace" letter-spacing="0.06em">PHASE 01</text>
+          <text x="162" y="326" fill="#18202d" font-size="12" font-weight="600" font-family="'Geist', 'Noto Sans', sans-serif">Vehicle in Scope</text>
+          <text x="162" y="344" fill="#475569" font-size="10.5" font-family="'Geist', 'Noto Sans', sans-serif">Xe máy nằm trong vùng</text>
+        </g>
+
+        <g text-anchor="middle">
+          <rect x="312" y="284" width="172" height="84" rx="8" fill="#f5f5f5"/>
+          <rect x="312" y="284" width="172" height="84" rx="8" fill="#ffffff" stroke="#18202d" stroke-width="1"/>
+          <rect x="320" y="292" width="60" height="12" rx="2" fill="none" stroke="rgba(24,32,45,0.35)" stroke-width="0.8"/>
+          <text x="350" y="301" fill="#475569" font-size="7" font-family="'Geist Mono', ui-monospace, monospace" letter-spacing="0.06em">PHASE 02</text>
+          <text x="398" y="326" fill="#18202d" font-size="12" font-weight="600" font-family="'Geist', 'Noto Sans', sans-serif">Parked Hold</text>
+          <text x="398" y="344" fill="#475569" font-size="10.5" font-family="'Geist', 'Noto Sans', sans-serif">Xác nhận xe máy đỗ yên</text>
+        </g>
+
+        <g text-anchor="middle">
+          <rect x="548" y="284" width="172" height="84" rx="8" fill="#f5f5f5"/>
+          <rect x="548" y="284" width="172" height="84" rx="8" fill="#ffffff" stroke="#18202d" stroke-width="1"/>
+          <rect x="556" y="292" width="60" height="12" rx="2" fill="none" stroke="rgba(24,32,45,0.35)" stroke-width="0.8"/>
+          <text x="586" y="301" fill="#475569" font-size="7" font-family="'Geist Mono', ui-monospace, monospace" letter-spacing="0.06em">PHASE 03</text>
+          <text x="634" y="326" fill="#18202d" font-size="12" font-weight="600" font-family="'Geist', 'Noto Sans', sans-serif">Moto Proximity</text>
+          <text x="634" y="344" fill="#475569" font-size="10.5" font-family="'Geist', 'Noto Sans', sans-serif">Người tiếp cận xe máy đỗ</text>
+        </g>
+
+        <g text-anchor="middle">
+          <rect x="784" y="284" width="172" height="84" rx="8" fill="#f5f5f5"/>
+          <rect x="784" y="284" width="172" height="84" rx="8" fill="#ffffff" stroke="#18202d" stroke-width="1"/>
+          <rect x="792" y="292" width="60" height="12" rx="2" fill="none" stroke="rgba(24,32,45,0.35)" stroke-width="0.8"/>
+          <text x="822" y="301" fill="#475569" font-size="7" font-family="'Geist Mono', ui-monospace, monospace" letter-spacing="0.06em">PHASE 04</text>
+          <text x="870" y="326" fill="#18202d" font-size="12" font-weight="600" font-family="'Geist', 'Noto Sans', sans-serif">Dwell Countdown</text>
+          <text x="870" y="344" fill="#475569" font-size="10.5" font-family="'Geist', 'Noto Sans', sans-serif">Đếm ngược xác nhận cảnh báo</text>
+        </g>
+
+        <g text-anchor="middle">
+          <rect x="1020" y="284" width="172" height="84" rx="8" fill="#f5f5f5"/>
+          <rect x="1020" y="284" width="172" height="84" rx="8" fill="rgba(198,40,57,0.08)" stroke="#c62839" stroke-width="1.2"/>
+          <rect x="1028" y="292" width="52" height="12" rx="2" fill="none" stroke="rgba(198,40,57,0.45)" stroke-width="0.8"/>
+          <text x="1054" y="301" fill="#c62839" font-size="7" font-family="'Geist Mono', ui-monospace, monospace" letter-spacing="0.06em">ACTIVE</text>
+          <circle cx="1176" cy="298" r="5" fill="#ffd34f" stroke="#18202d" stroke-width="0.8"/>
+          <text x="1106" y="326" fill="#18202d" font-size="12" font-weight="600" font-family="'Geist', 'Noto Sans', sans-serif">Active Near Moto</text>
+          <text x="1106" y="344" fill="#475569" font-size="10.5" font-family="'Geist', 'Noto Sans', sans-serif">Cảnh báo Xe &amp; Người · Vàng</text>
+        </g>
+
+        <g text-anchor="middle">
+          <rect x="1000" y="516" width="212" height="80" rx="8" fill="#f5f5f5"/>
+          <rect x="1000" y="516" width="212" height="80" rx="8" fill="rgba(198,40,57,0.08)" stroke="#c62839" stroke-width="1.2"/>
+          <circle cx="1020" cy="532" r="7" fill="none" stroke="#18202d" stroke-width="1"/>
+          <circle cx="1020" cy="532" r="4" fill="#ffd34f"/>
+          <rect x="1036" y="524" width="64" height="12" rx="2" fill="none" stroke="rgba(198,40,57,0.45)" stroke-width="0.8"/>
+          <text x="1068" y="533" fill="#c62839" font-size="7" font-family="'Geist Mono', ui-monospace, monospace" letter-spacing="0.06em">TERMINAL</text>
+          <text x="1106" y="556" fill="#18202d" font-size="12" font-weight="600" font-family="'Geist', 'Noto Sans', sans-serif">Ended · Sticky Person</text>
+          <text x="1106" y="574" fill="#475569" font-size="10.5" font-family="'Geist', 'Noto Sans', sans-serif">Kết thúc · Giữ vàng Người cả phiên</text>
+        </g>
+
+        <!-- Clean single callout aside in right margin -->
+        <text x="1240" y="36" fill="#18202d" font-size="14" font-style="italic" font-family="'Instrument Serif', 'Noto Serif', serif" text-anchor="end">Active warnings end immediately when the motorbike moves or monitoring schedule stops</text>
+        <path d="M 1196,44 Q 1236,184 1196,312" fill="none" stroke="rgba(24,32,45,0.40)" stroke-width="1" stroke-dasharray="4,3"/>
+        <circle cx="1196" cy="312" r="2" fill="#18202d"/>
+
+        <!-- Bottom Legend Strip -->
+        <line x1="32" y1="636" x2="1248" y2="636" stroke="rgba(24,32,45,0.12)" stroke-width="0.8"/>
+        <text x="32" y="656" fill="#526075" font-size="8" font-family="'Geist Mono', ui-monospace, monospace" letter-spacing="0.14em">LEGEND &amp; UI COLORS</text>
+        <text x="156" y="656" fill="#526075" font-size="9.5" font-family="'Geist', 'Noto Sans', sans-serif" font-weight="500">· Chú giải trạng thái &amp; màu hiển thị</text>
+
+        <circle cx="40" cy="676" r="5" fill="#18202d"/>
+        <text x="52" y="679" fill="#475569" font-size="9" font-family="'Geist', 'Noto Sans', sans-serif">Per-frame observation</text>
+
+        <circle cx="204" cy="676" r="5" fill="#ffd34f" stroke="#18202d" stroke-width="0.8"/>
+        <text x="216" y="679" fill="#18202d" font-size="9" font-weight="600" font-family="'Geist', 'Noto Sans', sans-serif">#ffd34f Warning (Moto + Person active; Person sticky)</text>
+
+        <circle cx="548" cy="676" r="5" fill="#67f5c2" stroke="rgba(24,32,45,0.45)" stroke-width="0.8"/>
+        <text x="560" y="679" fill="#18202d" font-size="9" font-family="'Geist', 'Noto Sans', sans-serif">#67f5c2 Normal during countdown</text>
+
+        <line x1="792" y1="676" x2="820" y2="676" stroke="#475569" stroke-width="1" stroke-dasharray="5,4" marker-end="url(#arrow)"/>
+        <text x="828" y="679" fill="#475569" font-size="9" font-family="'Geist', 'Noto Sans', sans-serif">Reset when moved, left range, or outside schedule</text>
+      </svg>
+    </div>
+
+    <div class="cards">
+      <div class="card">
+        <p class="eyebrow">01 · SCHEDULE &amp; PARKED MOTORBIKE</p>
+        <div class="card-header"><span class="card-dot ink"></span><h3>Schedule &amp; Stationary Check · Khung giờ &amp; Xe đỗ</h3></div>
+        <ul>
+          <li>Operates inside configured monitoring time windows (or continuous `Always on` mode) across user ROIs or full-frame scope.</li>
+          <li>Confirms that the motorbike stays parked calmly within the monitored zone before starting proximity checks.</li>
+        </ul>
+      </div>
+      <div class="card">
+        <p class="eyebrow">02 · PROXIMITY &amp; COUNTDOWN</p>
+        <div class="card-header"><span class="card-dot coral"></span><h3>Approach Verification · Đếm ngược tiếp cận</h3></div>
+        <ul>
+          <li>Monitors when a pedestrian approaches and remains close to a parked motorbike, ignoring brief passersby.</li>
+          <li>After holding throughout the configurable countdown timer, the system emits the near-motorbike alert and records evidence.</li>
+        </ul>
+      </div>
+      <div class="card">
+        <p class="eyebrow">03 · DUAL YELLOW HIGHLIGHT</p>
+        <div class="card-header"><span class="card-dot muted"></span><h3>#ffd34f Bike &amp; Person Highlight · Tô vàng Xe &amp; Người</h3></div>
+        <ul>
+          <li>While active, both the parked motorbike and the approaching person display warning yellow (`#ffd34f`) on the Live overlay.</li>
+          <li>When the person walks away, the motorbike returns to normal while the person keeps sticky yellow for the rest of the session.</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="footer">
+      <span>FA26AI42 · Person Near Motorbike Lifecycle</span>
+      <span>PersonNearMoto · Dual Yellow Highlight (#ffd34f)</span>
+    </div>
+  </div>
+</body>
+</html>

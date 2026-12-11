@@ -1,0 +1,135 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://fa26ai42.local/contracts/events-config-schema-v1.json",
+  "title": "FA26AI42 event configuration",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["schema_version", "object_groups", "rules", "timing", "dedup", "risk", "media"],
+  "properties": {
+    "schema_version": {"const": "1.0.0"},
+    "object_groups": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["people", "two_wheelers", "four_wheelers"],
+      "properties": {
+        "people": {"type": "array", "items": {"type": "string", "enum": ["person"]}},
+        "two_wheelers": {"type": "array", "items": {"type": "string", "enum": ["moto"]}},
+        "four_wheelers": {"type": "array", "items": {"type": "string", "enum": ["truck", "bus", "car"]}}
+      }
+    },
+    "rules": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["intrusion", "restricted", "loitering"],
+      "properties": {
+        "intrusion": {"$ref": "#/$defs/watchedRule"},
+        "restricted": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["default_groups_forbidden"],
+          "properties": {"default_groups_forbidden": {"$ref": "#/$defs/groups"}}
+        },
+        "loitering": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["default_groups_watched", "duration_seconds", "movement_allowed"],
+          "properties": {
+            "default_groups_watched": {"$ref": "#/$defs/groups"},
+            "duration_seconds": {"type": "number", "exclusiveMinimum": 0},
+            "movement_allowed": {"type": "boolean"}
+          }
+        }
+      }
+    },
+    "timing": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["debounce_seconds", "end_grace_seconds", "cooldown_seconds", "update_interval_seconds"],
+      "properties": {
+        "debounce_seconds": {"type": "number", "minimum": 0},
+        "end_grace_seconds": {"type": "number", "minimum": 0},
+        "cooldown_seconds": {"type": "number", "minimum": 0},
+        "update_interval_seconds": {"type": "number", "exclusiveMinimum": 0}
+      }
+    },
+    "dedup": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["fields"],
+      "properties": {
+        "fields": {
+          "type": "array",
+          "minItems": 4,
+          "maxItems": 4,
+          "items": {"type": "string", "enum": ["camera_id", "roi_id", "event_type", "canonical_track_id"]}
+        }
+      }
+    },
+    "risk": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["base_scores", "duration_bonus", "levels"],
+      "properties": {
+        "base_scores": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["intrusion", "restricted", "loitering"],
+          "properties": {
+            "intrusion": {"type": "integer", "minimum": 0, "maximum": 100},
+            "restricted": {"type": "integer", "minimum": 0, "maximum": 100},
+            "loitering": {"type": "integer", "minimum": 0, "maximum": 100}
+          }
+        },
+        "duration_bonus": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["after_seconds", "points"],
+          "properties": {
+            "after_seconds": {"type": "number", "minimum": 0},
+            "points": {"type": "integer", "minimum": 0, "maximum": 100}
+          }
+        },
+        "levels": {
+          "type": "array",
+          "minItems": 4,
+          "maxItems": 4,
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": ["name", "minimum", "maximum"],
+            "properties": {
+              "name": {"type": "string", "enum": ["LOW", "MEDIUM", "HIGH", "CRITICAL"]},
+              "minimum": {"type": "integer", "minimum": 0, "maximum": 100},
+              "maximum": {"type": "integer", "minimum": 0, "maximum": 100}
+            }
+          }
+        }
+      }
+    },
+    "media": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["snapshot_enabled", "clip_enabled", "pre_event_seconds", "post_event_seconds", "relative_root"],
+      "properties": {
+        "snapshot_enabled": {"type": "boolean"},
+        "clip_enabled": {"type": "boolean"},
+        "pre_event_seconds": {"type": "number", "minimum": 0},
+        "post_event_seconds": {"type": "number", "minimum": 0},
+        "relative_root": {"type": "string", "minLength": 1}
+      }
+    }
+  },
+  "$defs": {
+    "groups": {
+      "type": "array",
+      "uniqueItems": true,
+      "items": {"type": "string", "enum": ["people", "two_wheelers", "four_wheelers"]}
+    },
+    "watchedRule": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["default_groups_watched"],
+      "properties": {"default_groups_watched": {"$ref": "#/$defs/groups"}}
+    }
+  }
+}

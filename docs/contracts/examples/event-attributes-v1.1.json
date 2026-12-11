@@ -1,0 +1,22 @@
+{
+  "evidence": {
+    "version": "1.0.0",
+    "full_snapshot_path": "media/events/e48982bd-0000-4000-8000-000000000008/full.jpg",
+    "bbox_at_capture": {
+      "x1": 120,
+      "y1": 90,
+      "x2": 210,
+      "y2": 300
+    },
+    "source_width": 640,
+    "source_height": 360,
+    "captured_at": "2026-11-25T12:47:38Z"
+  },
+  "risk_policy": {
+    "version": "1.0.0",
+    "mode": "manual_per_type",
+    "event_type": "intrusion",
+    "level": "HIGH",
+    "configuration_checksum": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+  }
+}

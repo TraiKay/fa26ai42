@@ -1,0 +1,44 @@
+# FA26AI42 - Python Dependencies (Backend + AI Worker + Desktop Client + Test Tools)
+# Target runtime: Python 3.12.x (verified on 3.12.12 / 3.12.14)
+# Usage:
+#   pip install -r requirement.txt
+#
+# Non-Python dependencies (see README.md for setup):
+# - Frontend (React 19.3.1 / Vite 8.3.5): Node.js 24.x (`npm ci` inside `frontend/`)
+# - Infrastructure / OS tools: Docker Engine & Compose, PostgreSQL 17, Redis 8.8, FFmpeg, NVIDIA CUDA 12.8
+# - Full machine-verified runtime, lockfile, and Docker image inventory: docs/environment-inventory.txt
+
+--extra-index-url https://download.pytorch.org/whl/cu128
+
+# --- Backend (FastAPI / PostgreSQL / Redis / Auth) ---
+alembic==1.20.1
+fastapi==0.162.0
+jsonschema[format-nongpl]==4.26.0
+psycopg[binary,pool]==3.3.6
+pydantic-settings==2.16.1
+pwdlib[argon2]==0.3.1
+PyJWT==2.15.1
+redis==8.1.0
+sqlalchemy==2.1.6
+uvicorn==0.54.0
+
+# --- AI Worker (YOLOv10 + ByteTrack + OpenCV + PyTorch CUDA 12.8 + ONNX Runtime GPU) ---
+lap==0.5.12
+numpy==2.2.6
+onnx==1.19.1
+onnxruntime-gpu==1.26.0
+onnxslim==0.1.99
+opencv-python==4.12.0.88
+torch==2.7.1+cu128
+torchvision==0.22.1+cu128
+ultralytics==8.4.189
+
+# --- Desktop Client (Windows Edge WebView2 Launcher, Windows only) ---
+pyinstaller==6.22.3; sys_platform == "win32"
+pywebview==6.2.1; sys_platform == "win32"
+
+# --- Testing & Development ---
+httpx2==2.16.0
+pytest==8.4.2
+pytest-asyncio==1.4.1
+pytest-cov==7.1.0

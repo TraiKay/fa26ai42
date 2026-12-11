@@ -1,0 +1,110 @@
+# Secrets and local environment
+.env
+.env.*
+!.env.example
+
+# Python
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.venv/
+.uv-cache/
+.npm-cache/
+.runtime/
+
+# JavaScript
+node_modules/
+dist/
+coverage/
+
+# Models and generated media
+models/*.pt
+media/
+outputs/
+
+# Quarantined source and local reports remain on disk, outside releases
+/check2delete/
+/docs-ai/designs/
+.coverage
+.coverage.*
+htmlcov/
+*.tsbuildinfo
+
+# Model artifacts, database exports, private keys and local archives
+*.pt
+*.pth
+*.onnx
+*.engine
+*.safetensors
+*.dump
+*.backup
+*.sqlite
+*.sqlite3
+*.db
+*.sql.gz
+*.pem
+*.key
+*.p12
+*.pfx
+*.zip
+*.7z
+*.tar
+*.tar.gz
+*.mp4
+*.avi
+*.mov
+*.mkv
+
+# Local tooling
+.idea/
+.vscode/
+*.log
+
+# Generated handover artifacts and local-only credentials
+/handover/
+/portable/.admin-credentials.local.txt
+/README/images/
+*.part[0-9][0-9][0-9]
+
+# Internal working notes stay local, outside the public repository
+/docs-ai/
+/doc-ai/
+*.bundle
+
+*.exe
+
+# Playwright E2E and PyInstaller build artifacts
+/test-results/
+/playwright-report/
+/desktop/build/
+
+# Internal workspace process docs, handover archives, and task-specific rollout scripts
+/AGENTS.md
+/CONTEXT.md
+/FE_SPEC.md
+/README/
+/portable/
+/tests/
+/frontend/tools/
+/docs/testing/
+/docs/deployment/
+/docs/evaluation/
+/docs/individual-alerts-proposal-*.md
+/docs/mlops-devops-*.md
+/docs/reuse-*.md
+/docs/business-logic-*.md
+/infra/alerts-release*.yaml
+/infra/behavior-live-preview.yaml
+/infra/preview-camera-wall.yaml
+/infra/refresh-ai.Dockerfile
+/infra/refresh-alerts-backend.Dockerfile
+/infra/refresh-task04-ai.Dockerfile
+/tools/*.py
+/tools/*.ps1
+/tools/validate_fe_spec.mjs
+/tools/validate_frontend_lock.mjs
+/tools/validate_reuse_manifest.mjs
+/tools/tests/
+*.docx

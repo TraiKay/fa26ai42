@@ -1,0 +1,36 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://fa26ai42.local/contracts/alerts-config-schema-v1.json",
+  "title": "FA26AI42 alert delivery configuration",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["schema_version", "timeout_seconds", "lease_seconds", "max_attempts", "retry_delays_seconds", "rate_limits"],
+  "properties": {
+    "schema_version": {"const": "1.0.0"},
+    "timeout_seconds": {"type": "number", "exclusiveMinimum": 0},
+    "lease_seconds": {"type": "number", "exclusiveMinimum": 0},
+    "max_attempts": {"type": "integer", "minimum": 1, "maximum": 32767},
+    "retry_delays_seconds": {"type": "array", "items": {"type": "number", "exclusiveMinimum": 0}},
+    "rate_limits": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["dashboard", "telegram", "email"],
+      "properties": {
+        "dashboard": {"$ref": "#/$defs/rateLimit"},
+        "telegram": {"$ref": "#/$defs/rateLimit"},
+        "email": {"$ref": "#/$defs/rateLimit"}
+      }
+    }
+  },
+  "$defs": {
+    "rateLimit": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["max_deliveries", "window_seconds"],
+      "properties": {
+        "max_deliveries": {"type": "integer", "minimum": 1},
+        "window_seconds": {"type": "integer", "minimum": 1}
+      }
+    }
+  }
+}

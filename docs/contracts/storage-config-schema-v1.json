@@ -1,0 +1,70 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "FA26AI42 Storage & Evidence Export Configuration v1",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema_version",
+    "delete_all_enabled",
+    "auto_cleanup_enabled",
+    "cleanup_interval_minutes",
+    "clip_retention_days",
+    "snapshot_retention_days",
+    "media_max_gb",
+    "history_retention_days",
+    "preserve_unhandled",
+    "active_grace_seconds",
+    "roi_export"
+  ],
+  "properties": {
+    "schema_version": { "const": "1.0.0" },
+    "delete_all_enabled": { "type": "boolean" },
+    "auto_cleanup_enabled": { "type": "boolean" },
+    "cleanup_interval_minutes": { "type": "integer", "minimum": 1, "maximum": 10080 },
+    "clip_retention_days": { "type": "integer", "minimum": 1, "maximum": 3650 },
+    "snapshot_retention_days": { "type": "integer", "minimum": 1, "maximum": 3650 },
+    "media_max_gb": { "type": "number", "exclusiveMinimum": 0, "maximum": 10000 },
+    "history_retention_days": { "type": "integer", "minimum": 1, "maximum": 3650 },
+    "preserve_unhandled": { "type": "boolean" },
+    "active_grace_seconds": { "type": "integer", "minimum": 10, "maximum": 86400 },
+    "roi_export": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "cache_ttl_seconds",
+        "rpc_timeout_seconds",
+        "line_thickness",
+        "fill_opacity",
+        "font_scale",
+        "colors_bgr"
+      ],
+      "properties": {
+        "cache_ttl_seconds": { "type": "integer", "minimum": 60, "maximum": 604800 },
+        "rpc_timeout_seconds": { "type": "number", "minimum": 5, "maximum": 300 },
+        "line_thickness": { "type": "integer", "minimum": 1, "maximum": 10 },
+        "fill_opacity": { "type": "number", "minimum": 0, "maximum": 0.9 },
+        "font_scale": { "type": "number", "exclusiveMinimum": 0, "maximum": 3.0 },
+        "colors_bgr": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["intrusion", "restricted", "loitering", "behavior_only"],
+          "properties": {
+            "intrusion": { "$ref": "#/$defs/bgr" },
+            "restricted": { "$ref": "#/$defs/bgr" },
+            "loitering": { "$ref": "#/$defs/bgr" },
+            "behavior_only": { "$ref": "#/$defs/bgr" }
+          }
+        }
+      }
+    }
+  },
+  "$defs": {
+    "bgr": {
+      "type": "array",
+      "minItems": 3,
+      "maxItems": 3,
+      "items": { "type": "integer", "minimum": 0, "maximum": 255 }
+    }
+  }
+}
+

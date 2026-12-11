@@ -1,0 +1,274 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$defs": {
+    "LiveBehavior": {
+      "additionalProperties": false,
+      "properties": {
+        "occurrence_id": {
+          "format": "uuid",
+          "title": "Occurrence Id",
+          "type": "string"
+        },
+        "kind": {
+          "enum": [
+            "long_presence",
+            "person_near_moto",
+            "gathering"
+          ],
+          "title": "Kind",
+          "type": "string"
+        },
+        "roi_id": {
+          "anyOf": [
+            {
+              "format": "uuid",
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Roi Id"
+        },
+        "people_count": {
+          "maximum": 500,
+          "minimum": 1,
+          "title": "People Count",
+          "type": "integer"
+        },
+        "person_track_ids": {
+          "items": {
+            "type": "string"
+          },
+          "maxItems": 500,
+          "title": "Person Track Ids",
+          "type": "array"
+        },
+        "vehicle_track_id": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Vehicle Track Id"
+        },
+        "group_id": {
+          "anyOf": [
+            {
+              "format": "uuid",
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Group Id"
+        },
+        "observed_duration_ms": {
+          "minimum": 0,
+          "title": "Observed Duration Ms",
+          "type": "integer"
+        },
+        "bbox": {
+          "additionalProperties": {
+            "type": "number"
+          },
+          "propertyNames": {
+            "enum": [
+              "x1",
+              "y1",
+              "x2",
+              "y2"
+            ]
+          },
+          "title": "Bbox",
+          "type": "object"
+        }
+      },
+      "required": [
+        "occurrence_id",
+        "kind",
+        "roi_id",
+        "people_count",
+        "person_track_ids",
+        "vehicle_track_id",
+        "group_id",
+        "observed_duration_ms",
+        "bbox"
+      ],
+      "title": "LiveBehavior",
+      "type": "object"
+    },
+    "LiveFrameObject": {
+      "additionalProperties": false,
+      "properties": {
+        "canonical_track_id": {
+          "maxLength": 128,
+          "minLength": 1,
+          "title": "Canonical Track Id",
+          "type": "string"
+        },
+        "class_id": {
+          "maximum": 4,
+          "minimum": 0,
+          "title": "Class Id",
+          "type": "integer"
+        },
+        "class_name": {
+          "enum": [
+            "moto",
+            "truck",
+            "bus",
+            "person",
+            "car"
+          ],
+          "title": "Class Name",
+          "type": "string"
+        },
+        "group": {
+          "enum": [
+            "people",
+            "two_wheelers",
+            "four_wheelers"
+          ],
+          "title": "Group",
+          "type": "string"
+        },
+        "semantic_class": {
+          "anyOf": [
+            {
+              "const": "person_moto",
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Semantic Class"
+        },
+        "confidence": {
+          "maximum": 1,
+          "minimum": 0,
+          "title": "Confidence",
+          "type": "number"
+        },
+        "bbox": {
+          "additionalProperties": {
+            "type": "number"
+          },
+          "title": "Bbox",
+          "type": "object"
+        },
+        "foot_point": {
+          "additionalProperties": {
+            "type": "number"
+          },
+          "title": "Foot Point",
+          "type": "object"
+        }
+      },
+      "required": [
+        "canonical_track_id",
+        "class_id",
+        "class_name",
+        "group",
+        "semantic_class",
+        "confidence",
+        "bbox",
+        "foot_point"
+      ],
+      "title": "LiveFrameObject",
+      "type": "object"
+    },
+    "LiveFrameSource": {
+      "additionalProperties": false,
+      "properties": {
+        "width": {
+          "minimum": 1,
+          "title": "Width",
+          "type": "integer"
+        },
+        "height": {
+          "minimum": 1,
+          "title": "Height",
+          "type": "integer"
+        }
+      },
+      "required": [
+        "width",
+        "height"
+      ],
+      "title": "LiveFrameSource",
+      "type": "object"
+    }
+  },
+  "additionalProperties": false,
+  "properties": {
+    "schema_version": {
+      "const": "2.0.0",
+      "title": "Schema Version",
+      "type": "string"
+    },
+    "camera_id": {
+      "format": "uuid",
+      "title": "Camera Id",
+      "type": "string"
+    },
+    "camera_session_id": {
+      "format": "uuid",
+      "title": "Camera Session Id",
+      "type": "string"
+    },
+    "frame_sequence": {
+      "minimum": 0,
+      "title": "Frame Sequence",
+      "type": "integer"
+    },
+    "captured_at": {
+      "format": "date-time",
+      "title": "Captured At",
+      "type": "string"
+    },
+    "source": {
+      "$ref": "#/$defs/LiveFrameSource"
+    },
+    "image_path": {
+      "maxLength": 512,
+      "minLength": 1,
+      "title": "Image Path",
+      "type": "string"
+    },
+    "objects": {
+      "items": {
+        "$ref": "#/$defs/LiveFrameObject"
+      },
+      "maxItems": 500,
+      "title": "Objects",
+      "type": "array"
+    },
+    "behaviors": {
+      "items": {
+        "$ref": "#/$defs/LiveBehavior"
+      },
+      "maxItems": 500,
+      "title": "Behaviors",
+      "type": "array"
+    }
+  },
+  "required": [
+    "schema_version",
+    "camera_id",
+    "camera_session_id",
+    "frame_sequence",
+    "captured_at",
+    "source",
+    "image_path",
+    "objects",
+    "behaviors"
+  ],
+  "title": "LiveFrameV2",
+  "type": "object"
+}

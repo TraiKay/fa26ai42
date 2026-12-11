@@ -1,0 +1,342 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://fa26ai42.local/contracts/events-config-schema-v3.json",
+  "title": "FA26AI42 event configuration 3.0.0",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema_version",
+    "object_groups",
+    "rules",
+    "timing",
+    "dedup",
+    "risk",
+    "media",
+    "grouping"
+  ],
+  "properties": {
+    "schema_version": {
+      "const": "3.0.0"
+    },
+    "object_groups": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "people",
+        "two_wheelers",
+        "four_wheelers"
+      ],
+      "properties": {
+        "people": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "enum": [
+              "person"
+            ]
+          }
+        },
+        "two_wheelers": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "enum": [
+              "moto"
+            ]
+          }
+        },
+        "four_wheelers": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "enum": [
+              "truck",
+              "bus",
+              "car"
+            ]
+          }
+        }
+      }
+    },
+    "rules": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "intrusion",
+        "restricted",
+        "loitering"
+      ],
+      "properties": {
+        "intrusion": {
+          "$ref": "#/$defs/watchedRule"
+        },
+        "restricted": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "default_groups_forbidden"
+          ],
+          "properties": {
+            "default_groups_forbidden": {
+              "$ref": "#/$defs/groups"
+            }
+          }
+        },
+        "loitering": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "default_groups_watched",
+            "duration_seconds",
+            "movement_allowed"
+          ],
+          "properties": {
+            "default_groups_watched": {
+              "$ref": "#/$defs/groups"
+            },
+            "duration_seconds": {
+              "type": "number",
+              "exclusiveMinimum": 0
+            },
+            "movement_allowed": {
+              "type": "boolean"
+            }
+          }
+        }
+      }
+    },
+    "timing": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "debounce_seconds",
+        "end_grace_seconds",
+        "cooldown_seconds",
+        "update_interval_seconds",
+        "cooldown_scope"
+      ],
+      "properties": {
+        "debounce_seconds": {
+          "type": "number",
+          "minimum": 0
+        },
+        "end_grace_seconds": {
+          "type": "number",
+          "minimum": 0
+        },
+        "cooldown_seconds": {
+          "type": "number",
+          "minimum": 0
+        },
+        "update_interval_seconds": {
+          "type": "number",
+          "exclusiveMinimum": 0
+        },
+        "cooldown_scope": {
+          "const": "camera_session_roi_event_type_track"
+        }
+      }
+    },
+    "dedup": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "fields"
+      ],
+      "properties": {
+        "fields": {
+          "type": "array",
+          "minItems": 4,
+          "maxItems": 4,
+          "items": {
+            "type": "string",
+            "enum": [
+              "camera_id",
+              "roi_id",
+              "event_type",
+              "canonical_track_id"
+            ]
+          }
+        }
+      }
+    },
+    "risk": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "mode",
+        "levels_by_event_type",
+        "compatibility_scores",
+        "levels"
+      ],
+      "properties": {
+        "mode": {
+          "const": "manual_per_type"
+        },
+        "levels_by_event_type": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "intrusion",
+            "restricted",
+            "loitering"
+          ],
+          "properties": {
+            "intrusion": {
+              "enum": [
+                "LOW",
+                "MEDIUM",
+                "HIGH",
+                "CRITICAL"
+              ]
+            },
+            "restricted": {
+              "enum": [
+                "LOW",
+                "MEDIUM",
+                "HIGH",
+                "CRITICAL"
+              ]
+            },
+            "loitering": {
+              "enum": [
+                "LOW",
+                "MEDIUM",
+                "HIGH",
+                "CRITICAL"
+              ]
+            }
+          }
+        },
+        "compatibility_scores": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "LOW",
+            "MEDIUM",
+            "HIGH",
+            "CRITICAL"
+          ],
+          "properties": {
+            "LOW": {
+              "const": 20
+            },
+            "MEDIUM": {
+              "const": 40
+            },
+            "HIGH": {
+              "const": 70
+            },
+            "CRITICAL": {
+              "const": 90
+            }
+          }
+        },
+        "levels": {
+          "const": [
+            {
+              "name": "LOW",
+              "minimum": 0,
+              "maximum": 24
+            },
+            {
+              "name": "MEDIUM",
+              "minimum": 25,
+              "maximum": 49
+            },
+            {
+              "name": "HIGH",
+              "minimum": 50,
+              "maximum": 74
+            },
+            {
+              "name": "CRITICAL",
+              "minimum": 75,
+              "maximum": 100
+            }
+          ]
+        }
+      }
+    },
+    "media": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "snapshot_enabled",
+        "clip_enabled",
+        "pre_event_seconds",
+        "post_event_seconds",
+        "relative_root",
+        "full_snapshot_enabled"
+      ],
+      "properties": {
+        "snapshot_enabled": {
+          "type": "boolean"
+        },
+        "clip_enabled": {
+          "type": "boolean"
+        },
+        "pre_event_seconds": {
+          "type": "number",
+          "minimum": 0
+        },
+        "post_event_seconds": {
+          "type": "number",
+          "minimum": 0
+        },
+        "relative_root": {
+          "type": "string",
+          "minLength": 1
+        },
+        "full_snapshot_enabled": {
+          "type": "boolean"
+        }
+      }
+    },
+    "grouping": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "window_seconds",
+        "active_freshness_seconds"
+      ],
+      "properties": {
+        "window_seconds": {
+          "type": "integer",
+          "minimum": 1,
+          "deprecated": true
+        },
+        "active_freshness_seconds": {
+          "type": "number",
+          "exclusiveMinimum": 0
+        }
+      }
+    }
+  },
+  "$defs": {
+    "groups": {
+      "type": "array",
+      "uniqueItems": true,
+      "items": {
+        "type": "string",
+        "enum": [
+          "people",
+          "two_wheelers",
+          "four_wheelers"
+        ]
+      }
+    },
+    "watchedRule": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "default_groups_watched"
+      ],
+      "properties": {
+        "default_groups_watched": {
+          "$ref": "#/$defs/groups"
+        }
+      }
+    }
+  }
+}

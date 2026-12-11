@@ -1,0 +1,18 @@
+{
+  "schema_version": "1.0.0",
+  "artifacts": [
+    {
+      "name": "yolov10n",
+      "path": "models/yolov10n.pt",
+      "size_bytes": 5817548,
+      "sha256": "A57EA97558A90704B173E9B3F67BC5DF960D37257B0E25C3EC05CE90ACD538BC",
+      "class_names": {
+        "0": "moto",
+        "1": "truck",
+        "2": "bus",
+        "3": "person",
+        "4": "car"
+      }
+    }
+  ]
+}

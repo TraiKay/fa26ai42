@@ -1,0 +1,99 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://fa26ai42.local/contracts/ai-config-schema-v1.1.json",
+  "title": "FA26AI42 AI configuration 1.1",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["schema_version", "model_chain", "classes", "detector", "tracker", "association", "video"],
+  "properties": {
+    "schema_version": {"const": "1.1.0"},
+    "model_chain": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["name", "path", "enabled", "verified"],
+        "properties": {
+          "name": {"type": "string", "enum": ["yolov10n", "yolov11n", "yolov8n"]},
+          "path": {"oneOf": [{"type": "null"}, {"type": "string", "minLength": 1}]},
+          "enabled": {"type": "boolean"},
+          "verified": {"type": "boolean"}
+        }
+      }
+    },
+    "classes": {
+      "type": "array",
+      "minItems": 5,
+      "maxItems": 5,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["id", "name", "group"],
+        "properties": {
+          "id": {"type": "integer", "minimum": 0, "maximum": 4},
+          "name": {"type": "string", "enum": ["moto", "truck", "bus", "person", "car"]},
+          "group": {"type": "string", "enum": ["people", "two_wheelers", "four_wheelers"]}
+        }
+      }
+    },
+    "detector": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["confidence_threshold", "iou_threshold", "device"],
+      "properties": {
+        "confidence_threshold": {"type": "number", "minimum": 0, "maximum": 1},
+        "iou_threshold": {"type": "number", "minimum": 0, "maximum": 1},
+        "device": {"type": "string", "minLength": 1}
+      }
+    },
+    "tracker": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["type", "track_high_threshold", "track_low_threshold", "new_track_threshold", "track_buffer_frames", "match_threshold", "class_vote_window", "id_recovery_window_frames", "id_recovery_iou_threshold", "id_recovery_distance_pixels"],
+      "properties": {
+        "type": {"const": "bytetrack"},
+        "track_high_threshold": {"type": "number", "minimum": 0, "maximum": 1},
+        "track_low_threshold": {"type": "number", "minimum": 0, "maximum": 1},
+        "new_track_threshold": {"type": "number", "minimum": 0, "maximum": 1},
+        "track_buffer_frames": {"type": "integer", "minimum": 1},
+        "match_threshold": {"type": "number", "minimum": 0, "maximum": 1},
+        "class_vote_window": {"type": "integer", "minimum": 1},
+        "id_recovery_window_frames": {"type": "integer", "minimum": 0},
+        "id_recovery_iou_threshold": {"type": "number", "minimum": 0, "maximum": 1},
+        "id_recovery_distance_pixels": {"type": "number", "minimum": 0}
+      }
+    },
+    "association": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["person_moto"],
+      "properties": {
+        "person_moto": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["enabled", "max_distance_pixels", "minimum_overlap_ratio", "confirmation_frames", "release_frames"],
+          "properties": {
+            "enabled": {"type": "boolean"},
+            "max_distance_pixels": {"type": "number", "minimum": 0},
+            "minimum_overlap_ratio": {"type": "number", "minimum": 0, "maximum": 1},
+            "confirmation_frames": {"type": "integer", "minimum": 1},
+            "release_frames": {"type": "integer", "minimum": 1}
+          }
+        }
+      }
+    },
+    "video": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["latest_frame_only", "reconnect_enabled", "reconnect_initial_delay_seconds", "reconnect_max_delay_seconds", "reconnect_backoff_multiplier"],
+      "properties": {
+        "latest_frame_only": {"type": "boolean"},
+        "reconnect_enabled": {"type": "boolean"},
+        "reconnect_initial_delay_seconds": {"type": "number", "exclusiveMinimum": 0},
+        "reconnect_max_delay_seconds": {"type": "number", "exclusiveMinimum": 0},
+        "reconnect_backoff_multiplier": {"type": "number", "minimum": 1}
+      }
+    }
+  }
+}

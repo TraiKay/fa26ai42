@@ -1,0 +1,233 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$defs": {
+    "BehaviorMedia": {
+      "additionalProperties": false,
+      "properties": {
+        "snapshot_path": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Snapshot Path"
+        },
+        "clip_path": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Clip Path"
+        }
+      },
+      "required": [
+        "snapshot_path",
+        "clip_path"
+      ],
+      "title": "BehaviorMedia",
+      "type": "object"
+    }
+  },
+  "additionalProperties": false,
+  "properties": {
+    "schema_version": {
+      "const": "1.0.0",
+      "title": "Schema Version",
+      "type": "string"
+    },
+    "occurrence_id": {
+      "format": "uuid",
+      "title": "Occurrence Id",
+      "type": "string"
+    },
+    "camera_id": {
+      "format": "uuid",
+      "title": "Camera Id",
+      "type": "string"
+    },
+    "camera_session_id": {
+      "format": "uuid",
+      "title": "Camera Session Id",
+      "type": "string"
+    },
+    "roi_id": {
+      "anyOf": [
+        {
+          "format": "uuid",
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "title": "Roi Id"
+    },
+    "kind": {
+      "enum": [
+        "long_presence",
+        "person_near_moto",
+        "gathering"
+      ],
+      "title": "Kind",
+      "type": "string"
+    },
+    "lifecycle": {
+      "enum": [
+        "start",
+        "update",
+        "end"
+      ],
+      "title": "Lifecycle",
+      "type": "string"
+    },
+    "sequence": {
+      "maximum": 9223372036854775807,
+      "minimum": 1,
+      "title": "Sequence",
+      "type": "integer"
+    },
+    "subject_key": {
+      "maxLength": 180,
+      "title": "Subject Key",
+      "type": "string"
+    },
+    "person_track_ids": {
+      "items": {
+        "type": "string"
+      },
+      "maxItems": 500,
+      "minItems": 1,
+      "title": "Person Track Ids",
+      "type": "array"
+    },
+    "vehicle_track_id": {
+      "anyOf": [
+        {
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "title": "Vehicle Track Id"
+    },
+    "group_id": {
+      "anyOf": [
+        {
+          "format": "uuid",
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "title": "Group Id"
+    },
+    "present_since": {
+      "format": "date-time",
+      "title": "Present Since",
+      "type": "string"
+    },
+    "started_at": {
+      "format": "date-time",
+      "title": "Started At",
+      "type": "string"
+    },
+    "last_observed_at": {
+      "format": "date-time",
+      "title": "Last Observed At",
+      "type": "string"
+    },
+    "ended_at": {
+      "anyOf": [
+        {
+          "format": "date-time",
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "title": "Ended At"
+    },
+    "end_reason": {
+      "anyOf": [
+        {
+          "enum": [
+            "person_left",
+            "vehicle_moved",
+            "vehicle_left_roi",
+            "rule_disabled",
+            "schedule_closed",
+            "observation_lost",
+            "group_dispersed",
+            "camera_stopped",
+            "source_ended",
+            "source_failed"
+          ],
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "title": "End Reason"
+    },
+    "observed_duration_ms": {
+      "maximum": 9223372036854775807,
+      "minimum": 0,
+      "title": "Observed Duration Ms",
+      "type": "integer"
+    },
+    "risk_level": {
+      "enum": [
+        "LOW",
+        "MEDIUM",
+        "HIGH",
+        "CRITICAL"
+      ],
+      "title": "Risk Level",
+      "type": "string"
+    },
+    "media": {
+      "$ref": "#/$defs/BehaviorMedia"
+    },
+    "config_checksum": {
+      "pattern": "^[a-f0-9]{64}$",
+      "title": "Config Checksum",
+      "type": "string"
+    }
+  },
+  "required": [
+    "schema_version",
+    "occurrence_id",
+    "camera_id",
+    "camera_session_id",
+    "roi_id",
+    "kind",
+    "lifecycle",
+    "sequence",
+    "subject_key",
+    "person_track_ids",
+    "vehicle_track_id",
+    "group_id",
+    "present_since",
+    "started_at",
+    "last_observed_at",
+    "ended_at",
+    "end_reason",
+    "observed_duration_ms",
+    "risk_level",
+    "media",
+    "config_checksum"
+  ],
+  "title": "BehaviorTransition",
+  "type": "object"
+}

@@ -1,0 +1,97 @@
+{
+  "schema_version": "2.0.0",
+  "object_groups": {
+    "people": [
+      "person"
+    ],
+    "two_wheelers": [
+      "moto"
+    ],
+    "four_wheelers": [
+      "truck",
+      "bus",
+      "car"
+    ]
+  },
+  "rules": {
+    "intrusion": {
+      "default_groups_watched": [
+        "people",
+        "two_wheelers"
+      ]
+    },
+    "restricted": {
+      "default_groups_forbidden": []
+    },
+    "loitering": {
+      "default_groups_watched": [
+        "people"
+      ],
+      "duration_seconds": 30,
+      "movement_allowed": true
+    }
+  },
+  "timing": {
+    "debounce_seconds": 1,
+    "end_grace_seconds": 2,
+    "cooldown_seconds": 10,
+    "update_interval_seconds": 5,
+    "cooldown_scope": "camera_roi_event_type"
+  },
+  "dedup": {
+    "fields": [
+      "camera_id",
+      "roi_id",
+      "event_type",
+      "canonical_track_id"
+    ]
+  },
+  "risk": {
+    "mode": "manual_per_type",
+    "levels_by_event_type": {
+      "intrusion": "HIGH",
+      "restricted": "HIGH",
+      "loitering": "HIGH"
+    },
+    "compatibility_scores": {
+      "LOW": 20,
+      "MEDIUM": 40,
+      "HIGH": 70,
+      "CRITICAL": 90
+    },
+    "levels": [
+      {
+        "name": "LOW",
+        "minimum": 0,
+        "maximum": 24
+      },
+      {
+        "name": "MEDIUM",
+        "minimum": 25,
+        "maximum": 49
+      },
+      {
+        "name": "HIGH",
+        "minimum": 50,
+        "maximum": 74
+      },
+      {
+        "name": "CRITICAL",
+        "minimum": 75,
+        "maximum": 100
+      }
+    ]
+  },
+  "media": {
+    "snapshot_enabled": true,
+    "clip_enabled": true,
+    "pre_event_seconds": 5,
+    "post_event_seconds": 5,
+    "relative_root": "media/events",
+    "full_snapshot_enabled": true
+  },
+  "grouping": {
+    "window_seconds": 600,
+    "active_freshness_seconds": 15
+  }
+}

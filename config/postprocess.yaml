@@ -1,0 +1,22 @@
+{
+  "schema_version": "1.0.0",
+  "cross_class_suppression": {
+    "enabled": true,
+    "class_pairs": [
+      ["person", "moto"]
+    ],
+    "same_box_iou_threshold": 0.65,
+    "containment_overlap_ratio": 0.75,
+    "track_match_iou_threshold": 0.35,
+    "track_match_overlap_ratio": 0.70,
+    "min_established_track_frames": 5,
+    "mature_track_lock_frames": 15,
+    "track_grace_frames": 60,
+    "relabel_single_class_flips": true,
+    "class_aware_tracking": true,
+    "containment_exempt_min_confidence": {
+      "person:moto": 0.70
+    }
+  }
+}
+

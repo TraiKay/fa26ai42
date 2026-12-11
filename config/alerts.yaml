@@ -1,0 +1,12 @@
+{
+  "schema_version": "1.0.0",
+  "timeout_seconds": 10,
+  "lease_seconds": 30,
+  "max_attempts": 4,
+  "retry_delays_seconds": [5, 30, 120],
+  "rate_limits": {
+    "dashboard": {"max_deliveries": 120, "window_seconds": 60},
+    "telegram": {"max_deliveries": 20, "window_seconds": 60},
+    "email": {"max_deliveries": 10, "window_seconds": 60}
+  }
+}

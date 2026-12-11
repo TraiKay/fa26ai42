@@ -1,0 +1,282 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>FA26AI42 Intrusion Detection Lifecycle</title>
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Geist:wght@400;500;600&family=Geist+Mono:wght@400;500;600&family=Noto+Serif:ital@0;1&family=Noto+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    :root {
+      --color-paper:       #f5f5f5;
+      --color-ink:         #18202d;
+      --color-muted:       #475569;
+      --color-soft:        #526075;
+      --color-rule:        rgba(24,32,45,0.12);
+      --color-accent:      #c62839;
+      --color-link:        #2e5aa8;
+      --font-sans:   'Geist', 'Noto Sans', system-ui, sans-serif;
+      --font-serif:  'Instrument Serif', 'Noto Serif', 'Times New Roman', serif;
+      --font-mono:   'Geist Mono', ui-monospace, Menlo, monospace;
+    }
+    body { font-family: var(--font-sans); background: var(--color-paper); min-height: 100vh; padding: 2.5rem 2rem; color: var(--color-ink); }
+    .container { max-width: 1320px; margin: 0 auto; }
+    .topbar { display: flex; justify-content: space-between; align-items: center; gap: 1rem; margin-bottom: 1.5rem; flex-wrap: wrap; }
+    .nav-links { display: flex; gap: 0.75rem; font-family: var(--font-mono); font-size: 0.72rem; letter-spacing: 0.06em; flex-wrap: wrap; }
+    .nav-links a { color: var(--color-muted); text-decoration: none; border-bottom: 1px solid transparent; padding-bottom: 2px; }
+    .nav-links a:hover, .nav-links a.active { color: var(--color-accent); border-bottom-color: var(--color-accent); }
+    .lang-switch { font-family: var(--font-mono); font-size: 0.72rem; letter-spacing: 0.06em; color: var(--color-link); text-decoration: none; border: 1px solid var(--color-rule); border-radius: 4px; padding: 4px 10px; background: #ffffff; }
+    .lang-switch:hover { border-color: var(--color-accent); color: var(--color-accent); }
+    .header { margin-bottom: 2rem; }
+    .header-eyebrow { font-family: var(--font-mono); font-size: 0.68rem; font-weight: 500; letter-spacing: 0.16em; text-transform: uppercase; color: var(--color-muted); margin-bottom: 0.65rem; }
+    h1 { font-family: var(--font-serif); font-size: clamp(1.75rem, 3vw + 0.9rem, 2.5rem); font-weight: 400; letter-spacing: -0.02em; line-height: 1.12; margin-bottom: 0.5rem; }
+    .subtitle { font-size: 0.96rem; line-height: 1.55; color: var(--color-muted); max-width: 78ch; }
+    .diagram-container { width: 100%; overflow-x: auto; background: transparent; border: none; padding: 0; }
+    svg { width: 100%; min-width: 1280px; display: block; }
+    @media print { .diagram-container { overflow-x: visible; } svg { min-width: 0; } }
+    .cards { display: grid; grid-template-columns: 1.1fr 1fr 1fr; gap: 1rem; margin-top: 1.5rem; }
+    @media (max-width: 900px) { .cards { grid-template-columns: 1fr; } }
+    .card { background: #ffffff; border-radius: 6px; border: 1px solid var(--color-rule); padding: 1.25rem; }
+    .card .eyebrow { font-family: var(--font-mono); font-size: 0.56rem; letter-spacing: 0.16em; text-transform: uppercase; color: var(--color-soft); margin-bottom: 0.5rem; }
+    .card-header { display: flex; align-items: center; gap: 0.6rem; margin-bottom: 0.875rem; padding-bottom: 0.75rem; border-bottom: 1px solid rgba(24,32,45,0.08); }
+    .card-dot { width: 7px; height: 7px; border-radius: 50%; flex-shrink: 0; }
+    .card-dot.ink { background: var(--color-ink); }
+    .card-dot.coral { background: var(--color-accent); }
+    .card-dot.muted { background: var(--color-muted); }
+    .card h3 { font-size: 0.88rem; font-weight: 600; color: var(--color-ink); }
+    .card p, .card ul { color: var(--color-muted); font-size: 0.8125rem; line-height: 1.55; list-style: none; }
+    .card li { margin-bottom: 0.35rem; padding-left: 0.875rem; position: relative; }
+    .card li::before { content: '—'; position: absolute; left: 0; color: rgba(24,32,45,0.28); font-size: 0.75rem; }
+    .footer { margin-top: 2rem; padding-top: 1.25rem; border-top: 1px solid rgba(24,32,45,0.10); font-family: var(--font-mono); font-size: 0.72rem; letter-spacing: 0.05em; color: var(--color-soft); display: flex; justify-content: space-between; flex-wrap: wrap; gap: 0.5rem; }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <div class="topbar">
+      <div class="nav-links">
+        <a href="index.html">INDEX</a>
+        <a href="01-ai-pipeline.html">01 · AI PIPELINE</a>
+        <a href="02-intrusion-logic.html" class="active">02 · INTRUSION</a>
+        <a href="03-loitering-logic.html">03 · LOITERING</a>
+        <a href="04-person-near-moto-logic.html">04 · NEAR MOTO</a>
+      </div>
+      <a class="lang-switch" href="../02-intrusion-logic.html">BILINGUAL EN / VI →</a>
+    </div>
+
+    <div class="header">
+      <p class="header-eyebrow">02 · State Machine · Lifecycle Phase Map</p>
+      <h1>Intrusion Detection Lifecycle</h1>
+      <p class="subtitle">Zero-dwell security rule triggered when people or two-wheelers enter a monitored intrusion scope. Tracks pass entry verification and cooldown guards, emit live alerts, wait briefly for exit grace, and retain sticky red highlights across the session.</p>
+    </div>
+
+    <div class="diagram-container">
+      <svg viewBox="0 0 1280 720" xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="intrusion-en-title intrusion-en-desc">
+        <title id="intrusion-en-title">FA26AI42 Intrusion Rule State Machine (English)</title>
+        <desc id="intrusion-en-desc">English lifecycle phase map of intrusion detection showing scope and group match, ROI entry with zero dwell, entry verification debounce, cooldown guard, active intrusion alert, exit grace hold with brief re-entry loop, and terminal sticky red highlight.</desc>
+        <defs>
+          <marker id="arrow" markerWidth="8" markerHeight="6" refX="7" refY="3" orient="auto">
+            <polygon points="0 0, 8 3, 0 6" fill="#475569"/>
+          </marker>
+          <marker id="arrow-accent" markerWidth="8" markerHeight="6" refX="7" refY="3" orient="auto">
+            <polygon points="0 0, 8 3, 0 6" fill="#c62839"/>
+          </marker>
+        </defs>
+
+        <!-- Layer 1: Background -->
+        <rect width="100%" height="100%" fill="#f5f5f5"/>
+
+        <!-- Layer 2: Horizontal Lifecycle Bands -->
+        <rect x="32" y="52" width="1216" height="140" rx="8" fill="rgba(24,32,45,0.025)" stroke="rgba(24,32,45,0.12)" stroke-width="0.8"/>
+        <rect x="44" y="56" width="116" height="12" rx="2" fill="#f5f5f5"/>
+        <text x="102" y="65" fill="#526075" font-size="7" font-family="'Geist Mono', ui-monospace, monospace" font-weight="500" text-anchor="middle" letter-spacing="0.12em">GATES &amp; COOLDOWN</text>
+
+        <text x="44" y="252" fill="#526075" font-size="8" font-family="'Geist Mono', ui-monospace, monospace" font-weight="500" letter-spacing="0.14em">PRIMARY PHASES</text>
+
+        <rect x="32" y="476" width="1216" height="140" rx="8" fill="rgba(24,32,45,0.025)" stroke="rgba(24,32,45,0.12)" stroke-width="0.8"/>
+        <rect x="44" y="480" width="96" height="12" rx="2" fill="#f5f5f5"/>
+        <text x="92" y="489" fill="#526075" font-size="7" font-family="'Geist Mono', ui-monospace, monospace" font-weight="500" text-anchor="middle" letter-spacing="0.12em">TERMINAL &amp; UI</text>
+
+        <!-- Layer 3: Connectors -->
+        <line x1="54" y1="136" x2="116" y2="136" stroke="#475569" stroke-width="1.2" marker-end="url(#arrow)"/>
+        <line x1="222" y1="176" x2="222" y2="284" stroke="#475569" stroke-width="1.2" marker-end="url(#arrow)"/>
+        <line x1="328" y1="324" x2="396" y2="324" stroke="#475569" stroke-width="1.2" marker-end="url(#arrow)"/>
+        <path d="M 502,284 V 144 Q 502,136 510,136 H 676" fill="none" stroke="#475569" stroke-width="1.2" marker-end="url(#arrow)"/>
+        <line x1="782" y1="176" x2="782" y2="284" stroke="#c62839" stroke-width="1.4" marker-end="url(#arrow-accent)"/>
+        <line x1="460" y1="364" x2="460" y2="516" stroke="#475569" stroke-width="1.2" marker-end="url(#arrow)"/>
+        <path d="M 716,176 V 216 Q 716,224 708,224 H 650 Q 642,224 642,232 V 448 Q 642,456 634,456 H 564 Q 556,456 556,464 V 516" fill="none" stroke="#475569" stroke-width="1" stroke-dasharray="5,4" marker-end="url(#arrow)"/>
+        <line x1="888" y1="324" x2="956" y2="324" stroke="#475569" stroke-width="1.2" marker-end="url(#arrow)"/>
+        <path d="M 1062,284 V 224 Q 1062,216 1054,216 H 844 Q 836,216 836,224 V 284" fill="none" stroke="#c62839" stroke-width="1.2" stroke-dasharray="5,4" marker-end="url(#arrow-accent)"/>
+        <line x1="1062" y1="364" x2="1062" y2="516" stroke="#c62839" stroke-width="1.4" marker-end="url(#arrow-accent)"/>
+
+        <!-- Layer 4: Connector label masks & text -->
+        <g font-family="'Geist Mono', ui-monospace, monospace" font-size="8" font-weight="500" letter-spacing="0.06em" text-anchor="middle" fill="#475569">
+          <rect x="56" y="116" width="52" height="12" rx="2" fill="#f5f5f5"/>
+          <text x="82" y="125">TRACK</text>
+
+          <rect x="230" y="220" width="84" height="12" rx="2" fill="#f5f5f5"/>
+          <text x="272" y="229">ENTER ROI</text>
+
+          <rect x="336" y="304" width="52" height="12" rx="2" fill="#f5f5f5"/>
+          <text x="362" y="313">DWELL 0S</text>
+
+          <rect x="544" y="116" width="92" height="12" rx="2" fill="#f5f5f5"/>
+          <text x="590" y="125">HELD &gt;= 1S</text>
+
+          <rect x="708" y="244" width="64" height="12" rx="2" fill="#f5f5f5"/>
+          <text x="740" y="253" fill="#c62839">ALLOW · PASS</text>
+
+          <rect x="364" y="436" width="88" height="12" rx="2" fill="#f5f5f5"/>
+          <text x="408" y="445">EXIT &lt; 1S</text>
+
+          <rect x="544" y="436" width="84" height="12" rx="2" fill="#f5f5f5"/>
+          <text x="586" y="445">IN 10S LOCK</text>
+
+          <rect x="896" y="304" width="52" height="12" rx="2" fill="#f5f5f5"/>
+          <text x="922" y="313">LEFT ROI</text>
+
+          <rect x="900" y="196" width="104" height="12" rx="2" fill="#f5f5f5"/>
+          <text x="952" y="205" fill="#c62839">RETURN &lt;= 2S</text>
+
+          <rect x="1072" y="436" width="100" height="12" rx="2" fill="#f5f5f5"/>
+          <text x="1122" y="445" fill="#c62839">GAP &gt; 2S · OFF</text>
+        </g>
+
+        <circle cx="48" cy="136" r="6" fill="#18202d"/>
+
+        <!-- Layer 5: State Boxes (Pure English) -->
+        <g text-anchor="middle">
+          <rect x="116" y="96" width="212" height="80" rx="8" fill="#f5f5f5"/>
+          <rect x="116" y="96" width="212" height="80" rx="8" fill="#ffffff" stroke="#18202d" stroke-width="1"/>
+          <rect x="124" y="104" width="44" height="12" rx="2" fill="none" stroke="rgba(24,32,45,0.35)" stroke-width="0.8"/>
+          <text x="146" y="113" fill="#475569" font-size="7" font-family="'Geist Mono', ui-monospace, monospace" letter-spacing="0.06em">GATE</text>
+          <text x="222" y="136" fill="#18202d" font-size="12" font-weight="600" font-family="'Geist', 'Noto Sans', sans-serif">Scope &amp; Group Match</text>
+          <text x="222" y="154" fill="#475569" font-size="10.5" font-family="'Geist', 'Noto Sans', sans-serif">Matches ROI &amp; watched classes</text>
+        </g>
+
+        <g text-anchor="middle">
+          <rect x="676" y="96" width="212" height="80" rx="8" fill="#f5f5f5"/>
+          <rect x="676" y="96" width="212" height="80" rx="8" fill="#f5f5f5" stroke="#475569" stroke-width="1" stroke-dasharray="5,4"/>
+          <rect x="684" y="104" width="52" height="12" rx="2" fill="none" stroke="rgba(71,85,105,0.45)" stroke-width="0.8"/>
+          <text x="710" y="113" fill="#475569" font-size="7" font-family="'Geist Mono', ui-monospace, monospace" letter-spacing="0.06em">GUARD</text>
+          <text x="782" y="136" fill="#18202d" font-size="12" font-weight="600" font-family="'Geist', 'Noto Sans', sans-serif">Cooldown Check</text>
+          <text x="782" y="154" fill="#475569" font-size="10.5" font-family="'Geist', 'Noto Sans', sans-serif">Prevents repeated alert spam</text>
+        </g>
+
+        <g text-anchor="middle">
+          <rect x="116" y="284" width="212" height="80" rx="8" fill="#f5f5f5"/>
+          <rect x="116" y="284" width="212" height="80" rx="8" fill="#ffffff" stroke="#18202d" stroke-width="1"/>
+          <rect x="124" y="292" width="60" height="12" rx="2" fill="none" stroke="rgba(24,32,45,0.35)" stroke-width="0.8"/>
+          <text x="154" y="301" fill="#475569" font-size="7" font-family="'Geist Mono', ui-monospace, monospace" letter-spacing="0.06em">PHASE 01</text>
+          <text x="222" y="324" fill="#18202d" font-size="12" font-weight="600" font-family="'Geist', 'Noto Sans', sans-serif">ROI Entry Detected</text>
+          <text x="222" y="342" fill="#475569" font-size="10.5" font-family="'Geist', 'Noto Sans', sans-serif">Object enters monitored zone</text>
+        </g>
+
+        <g text-anchor="middle">
+          <rect x="396" y="284" width="212" height="80" rx="8" fill="#f5f5f5"/>
+          <rect x="396" y="284" width="212" height="80" rx="8" fill="#ffffff" stroke="#18202d" stroke-width="1"/>
+          <rect x="404" y="292" width="60" height="12" rx="2" fill="none" stroke="rgba(24,32,45,0.35)" stroke-width="0.8"/>
+          <text x="434" y="301" fill="#475569" font-size="7" font-family="'Geist Mono', ui-monospace, monospace" letter-spacing="0.06em">PHASE 02</text>
+          <text x="502" y="324" fill="#18202d" font-size="12" font-weight="600" font-family="'Geist', 'Noto Sans', sans-serif">Entry Verification</text>
+          <text x="502" y="342" fill="#475569" font-size="10.5" font-family="'Geist', 'Noto Sans', sans-serif">Confirms sustained entry state</text>
+        </g>
+
+        <g text-anchor="middle">
+          <rect x="676" y="284" width="212" height="80" rx="8" fill="#f5f5f5"/>
+          <rect x="676" y="284" width="212" height="80" rx="8" fill="rgba(198,40,57,0.08)" stroke="#c62839" stroke-width="1.2"/>
+          <rect x="684" y="292" width="52" height="12" rx="2" fill="none" stroke="rgba(198,40,57,0.45)" stroke-width="0.8"/>
+          <text x="710" y="301" fill="#c62839" font-size="7" font-family="'Geist Mono', ui-monospace, monospace" letter-spacing="0.06em">ACTIVE</text>
+          <circle cx="872" cy="298" r="5" fill="#c62839" stroke="#18202d" stroke-width="0.8"/>
+          <text x="782" y="324" fill="#18202d" font-size="12" font-weight="600" font-family="'Geist', 'Noto Sans', sans-serif">Active Intrusion</text>
+          <text x="782" y="342" fill="#475569" font-size="10.5" font-family="'Geist', 'Noto Sans', sans-serif">Triggers red intrusion alert</text>
+        </g>
+
+        <g text-anchor="middle">
+          <rect x="956" y="284" width="212" height="80" rx="8" fill="#f5f5f5"/>
+          <rect x="956" y="284" width="212" height="80" rx="8" fill="#ffffff" stroke="#18202d" stroke-width="1"/>
+          <rect x="964" y="292" width="60" height="12" rx="2" fill="none" stroke="rgba(24,32,45,0.35)" stroke-width="0.8"/>
+          <text x="994" y="301" fill="#475569" font-size="7" font-family="'Geist Mono', ui-monospace, monospace" letter-spacing="0.06em">PHASE 04</text>
+          <text x="1062" y="324" fill="#18202d" font-size="12" font-weight="600" font-family="'Geist', 'Noto Sans', sans-serif">Exit Grace Hold</text>
+          <text x="1062" y="342" fill="#475569" font-size="10.5" font-family="'Geist', 'Noto Sans', sans-serif">Waits briefly after zone exit</text>
+        </g>
+
+        <g text-anchor="middle">
+          <rect x="396" y="516" width="212" height="80" rx="8" fill="#f5f5f5"/>
+          <rect x="396" y="516" width="212" height="80" rx="8" fill="rgba(24,32,45,0.04)" stroke="#475569" stroke-width="1" stroke-dasharray="3,3"/>
+          <rect x="404" y="524" width="60" height="12" rx="2" fill="none" stroke="rgba(71,85,105,0.45)" stroke-width="0.8"/>
+          <text x="434" y="533" fill="#475569" font-size="7" font-family="'Geist Mono', ui-monospace, monospace" letter-spacing="0.06em">DROPPED</text>
+          <text x="502" y="556" fill="#18202d" font-size="12" font-weight="600" font-family="'Geist', 'Noto Sans', sans-serif">Ignored Candidate</text>
+          <text x="502" y="574" fill="#475569" font-size="10.5" font-family="'Geist', 'Noto Sans', sans-serif">Exited early or under cooldown</text>
+        </g>
+
+        <g text-anchor="middle">
+          <rect x="956" y="516" width="212" height="80" rx="8" fill="#f5f5f5"/>
+          <rect x="956" y="516" width="212" height="80" rx="8" fill="rgba(198,40,57,0.08)" stroke="#c62839" stroke-width="1.2"/>
+          <circle cx="976" cy="532" r="7" fill="none" stroke="#c62839" stroke-width="1"/>
+          <circle cx="976" cy="532" r="4" fill="#c62839"/>
+          <rect x="992" y="524" width="64" height="12" rx="2" fill="none" stroke="rgba(198,40,57,0.45)" stroke-width="0.8"/>
+          <text x="1024" y="533" fill="#c62839" font-size="7" font-family="'Geist Mono', ui-monospace, monospace" letter-spacing="0.06em">TERMINAL</text>
+          <text x="1062" y="556" fill="#18202d" font-size="12" font-weight="600" font-family="'Geist', 'Noto Sans', sans-serif">Ended · Sticky Red</text>
+          <text x="1062" y="574" fill="#475569" font-size="10.5" font-family="'Geist', 'Noto Sans', sans-serif">Keeps red border across session</text>
+        </g>
+
+        <!-- Callout aside -->
+        <text x="1240" y="36" fill="#18202d" font-size="14" font-style="italic" font-family="'Instrument Serif', 'Noto Serif', serif" text-anchor="end">Leaving the ROI closes the alert after exit grace, while the red border stays sticky for the session</text>
+        <path d="M 1196,44 Q 1228,320 1172,544" fill="none" stroke="rgba(24,32,45,0.40)" stroke-width="1" stroke-dasharray="4,3"/>
+        <circle cx="1172" cy="544" r="2" fill="#18202d"/>
+
+        <!-- Bottom Legend Strip -->
+        <line x1="32" y1="636" x2="1248" y2="636" stroke="rgba(24,32,45,0.12)" stroke-width="0.8"/>
+        <text x="32" y="656" fill="#526075" font-size="8" font-family="'Geist Mono', ui-monospace, monospace" letter-spacing="0.14em">LEGEND &amp; UI COLORS</text>
+
+        <circle cx="40" cy="676" r="5" fill="#18202d"/>
+        <text x="52" y="679" fill="#475569" font-size="9" font-family="'Geist', 'Noto Sans', sans-serif">Entry track</text>
+
+        <circle cx="144" cy="676" r="6" fill="none" stroke="#c62839" stroke-width="1"/>
+        <circle cx="144" cy="676" r="3.5" fill="#c62839"/>
+        <text x="156" y="679" fill="#475569" font-size="9" font-family="'Geist', 'Noto Sans', sans-serif">End state + Sticky session color</text>
+
+        <rect x="372" y="670" width="20" height="12" rx="3" fill="rgba(198,40,57,0.08)" stroke="#c62839" stroke-width="1.2"/>
+        <text x="400" y="679" fill="#c62839" font-size="9" font-weight="600" font-family="'Geist', 'Noto Sans', sans-serif">#c62839 Violation (Intrusion)</text>
+
+        <circle cx="596" cy="676" r="5" fill="#67f5c2" stroke="rgba(24,32,45,0.45)" stroke-width="0.8"/>
+        <text x="608" y="679" fill="#18202d" font-size="9" font-family="'Geist', 'Noto Sans', sans-serif">#67f5c2 Normal before start</text>
+
+        <line x1="800" y1="676" x2="828" y2="676" stroke="#475569" stroke-width="1" stroke-dasharray="5,4" marker-end="url(#arrow)"/>
+        <text x="836" y="679" fill="#475569" font-size="9" font-family="'Geist', 'Noto Sans', sans-serif">Cooldown skip / Brief re-entry grace</text>
+      </svg>
+    </div>
+
+    <div class="cards">
+      <div class="card">
+        <p class="eyebrow">01 · SCOPE &amp; IMMEDIATE ENTRY</p>
+        <div class="card-header"><span class="card-dot ink"></span><h3>Scope &amp; Watched Groups</h3></div>
+        <ul>
+          <li>Supports both admin-drawn intrusion ROIs and camera-wide monitoring (`Full frame`), configurable per camera.</li>
+          <li>Watches pedestrians and two-wheelers by default with zero waiting time once the object's foot point enters the zone.</li>
+        </ul>
+      </div>
+      <div class="card">
+        <p class="eyebrow">02 · VERIFICATION &amp; COOLDOWN</p>
+        <div class="card-header"><span class="card-dot coral"></span><h3>Noise Filtering &amp; Grace</h3></div>
+        <ul>
+          <li>A brief entry verification filters single-frame glitches, while the cooldown guard prevents alert spam if the same track flickers across the boundary.</li>
+          <li>Short disappearances inside the exit grace window preserve the active alert smoothly instead of splitting one incident into two.</li>
+        </ul>
+      </div>
+      <div class="card">
+        <p class="eyebrow">03 · STICKY VIOLATION HIGHLIGHT</p>
+        <div class="card-header"><span class="card-dot muted"></span><h3>Session-Long Red Border (#c62839)</h3></div>
+        <ul>
+          <li>Once confirmed, the violating track switches to crimson (`#c62839`) on the Live overlay and keeps that red border throughout the camera session even after leaving the zone.</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="footer">
+      <span>FA26AI42 · Intrusion Lifecycle</span>
+      <span>SecurityEventEngine · Sticky Red Highlight (#c62839)</span>
+    </div>
+  </div>
+</body>
+</html>
+

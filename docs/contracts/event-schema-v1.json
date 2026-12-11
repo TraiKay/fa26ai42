@@ -1,0 +1,218 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://fa26ai42.local/contracts/event-schema-v1.json",
+  "title": "FA26AI42 Security Event",
+  "description": "Versioned event transition exchanged between the AI worker and backend through Redis.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema_version",
+    "event_id",
+    "lifecycle",
+    "event_type",
+    "camera_id",
+    "roi_id",
+    "canonical_track_id",
+    "dedup_key",
+    "object",
+    "timestamps",
+    "risk",
+    "media",
+    "attributes"
+  ],
+  "properties": {
+    "schema_version": {
+      "const": "1.0.0"
+    },
+    "event_id": {
+      "type": "string",
+      "format": "uuid"
+    },
+    "lifecycle": {
+      "type": "string",
+      "enum": ["start", "update", "end"]
+    },
+    "event_type": {
+      "type": "string",
+      "enum": ["intrusion", "restricted", "loitering"]
+    },
+    "camera_id": {
+      "type": "string",
+      "format": "uuid"
+    },
+    "roi_id": {
+      "type": "string",
+      "format": "uuid"
+    },
+    "canonical_track_id": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 128
+    },
+    "dedup_key": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 512
+    },
+    "object": {
+      "$ref": "#/$defs/trackedObject"
+    },
+    "timestamps": {
+      "$ref": "#/$defs/eventTimestamps"
+    },
+    "risk": {
+      "$ref": "#/$defs/risk"
+    },
+    "media": {
+      "$ref": "#/$defs/media"
+    },
+    "attributes": {
+      "type": "object",
+      "description": "Non-secret, event-specific metadata. Binary media is forbidden.",
+      "additionalProperties": true
+    }
+  },
+  "$defs": {
+    "point": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["x", "y"],
+      "properties": {
+        "x": {"type": "number", "minimum": 0},
+        "y": {"type": "number", "minimum": 0}
+      }
+    },
+    "bbox": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["x1", "y1", "x2", "y2"],
+      "properties": {
+        "x1": {"type": "number", "minimum": 0},
+        "y1": {"type": "number", "minimum": 0},
+        "x2": {"type": "number", "minimum": 0},
+        "y2": {"type": "number", "minimum": 0}
+      }
+    },
+    "trackedObject": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["class_id", "class_name", "group", "confidence", "bbox", "foot_point"],
+      "properties": {
+        "class_id": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 4
+        },
+        "class_name": {
+          "type": "string",
+          "enum": ["moto", "truck", "bus", "person", "car"]
+        },
+        "group": {
+          "type": "string",
+          "enum": ["people", "two_wheelers", "four_wheelers"]
+        },
+        "confidence": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 1
+        },
+        "bbox": {
+          "$ref": "#/$defs/bbox"
+        },
+        "foot_point": {
+          "$ref": "#/$defs/point"
+        }
+      }
+    },
+    "eventTimestamps": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["started_at", "last_observed_at", "ended_at"],
+      "properties": {
+        "started_at": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "last_observed_at": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "ended_at": {
+          "oneOf": [
+            {"type": "null"},
+            {"type": "string", "format": "date-time"}
+          ]
+        }
+      }
+    },
+    "risk": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["score", "level", "factors"],
+      "properties": {
+        "score": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 100
+        },
+        "level": {
+          "type": "string",
+          "enum": ["LOW", "MEDIUM", "HIGH", "CRITICAL"]
+        },
+        "factors": {
+          "type": "object",
+          "additionalProperties": {
+            "type": "number"
+          }
+        }
+      }
+    },
+    "media": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["snapshot_path", "clip_path"],
+      "properties": {
+        "snapshot_path": {
+          "oneOf": [
+            {"type": "null"},
+            {"type": "string", "minLength": 1}
+          ]
+        },
+        "clip_path": {
+          "oneOf": [
+            {"type": "null"},
+            {"type": "string", "minLength": 1}
+          ]
+        }
+      }
+    }
+  },
+  "allOf": [
+    {
+      "if": {
+        "properties": {
+          "lifecycle": {"const": "end"}
+        },
+        "required": ["lifecycle"]
+      },
+      "then": {
+        "properties": {
+          "timestamps": {
+            "properties": {
+              "ended_at": {"type": "string", "format": "date-time"}
+            }
+          }
+        }
+      },
+      "else": {
+        "properties": {
+          "timestamps": {
+            "properties": {
+              "ended_at": {"type": "null"}
+            }
+          }
+        }
+      }
+    }
+  ]
+}

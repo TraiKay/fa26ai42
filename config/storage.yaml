@@ -1,0 +1,26 @@
+{
+  "schema_version": "1.0.0",
+  "delete_all_enabled": false,
+  "auto_cleanup_enabled": false,
+  "cleanup_interval_minutes": 60,
+  "clip_retention_days": 7,
+  "snapshot_retention_days": 30,
+  "media_max_gb": 15.0,
+  "history_retention_days": 90,
+  "preserve_unhandled": true,
+  "active_grace_seconds": 120,
+  "roi_export": {
+    "cache_ttl_seconds": 3600,
+    "rpc_timeout_seconds": 45,
+    "line_thickness": 2,
+    "fill_opacity": 0.14,
+    "font_scale": 0.55,
+    "colors_bgr": {
+      "intrusion": [216, 123, 43],
+      "restricted": [122, 48, 181],
+      "loitering": [127, 133, 18],
+      "behavior_only": [79, 211, 255]
+    }
+  }
+}
+

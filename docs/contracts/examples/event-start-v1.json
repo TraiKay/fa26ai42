@@ -1,0 +1,47 @@
+{
+  "schema_version": "1.0.0",
+  "event_id": "018f47a2-8f43-7f2a-8c4e-6f10d27a8b21",
+  "lifecycle": "start",
+  "event_type": "intrusion",
+  "camera_id": "018f479c-d3dc-7a14-9364-f11e0fc51ea1",
+  "roi_id": "018f479e-0864-7598-84c8-0377efb313f0",
+  "canonical_track_id": "camera-01-session-42-track-7",
+  "dedup_key": "018f479c-d3dc-7a14-9364-f11e0fc51ea1:018f479e-0864-7598-84c8-0377efb313f0:intrusion:camera-01-session-42-track-7",
+  "object": {
+    "class_id": 3,
+    "class_name": "person",
+    "group": "people",
+    "confidence": 0.9342,
+    "bbox": {
+      "x1": 412.5,
+      "y1": 180.0,
+      "x2": 520.0,
+      "y2": 492.0
+    },
+    "foot_point": {
+      "x": 466.25,
+      "y": 492.0
+    }
+  },
+  "timestamps": {
+    "started_at": "2026-10-28T04:10:12.450Z",
+    "last_observed_at": "2026-10-28T04:10:12.450Z",
+    "ended_at": null
+  },
+  "risk": {
+    "score": 70,
+    "level": "HIGH",
+    "factors": {
+      "base": 70,
+      "duration_bonus": 0
+    }
+  },
+  "media": {
+    "snapshot_path": "events/2026/10/28/018f47a2-8f43-7f2a-8c4e-6f10d27a8b21/snapshot.jpg",
+    "clip_path": null
+  },
+  "attributes": {
+    "groups_watched": ["people", "two_wheelers"],
+    "roi_name": "Cổng sau"
+  }
+}
